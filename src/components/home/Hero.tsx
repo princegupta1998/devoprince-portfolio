@@ -104,7 +104,7 @@ export default function Hero() {
             <span className="h-2 w-2 animate-pulse-dot rounded-full bg-[#3ddc97]" /> {site.availability}
           </span>
           <h1 className="font-mono text-[11px] uppercase tracking-[0.16em] text-mute">
-            Prince Gupta — Freelance Web Developer in India
+            Prince Gupta · Freelance Web Developer in India
           </h1>
         </div>
 
@@ -119,7 +119,7 @@ export default function Hero() {
 
         <div className="mt-10 grid gap-8 border-t border-line pt-8 lg:grid-cols-[1.2fr_1fr_auto] lg:items-end">
           <p className="fade-up max-w-xl text-lg leading-relaxed text-bone/75" style={{ animationDelay: "0.35s" }}>
-            Hi, I&apos;m Prince — a freelance developer with {site.years}+ years and 100+ websites shipped. WordPress, Shopify, WooCommerce or custom Next.js: built fast, SEO-ready and easy for you to manage.
+            Hi, I&apos;m Prince, a freelance developer with {site.years}+ years and 100+ websites shipped. WordPress, Shopify, WooCommerce or custom Next.js: built fast, SEO-ready and easy for you to manage.
           </p>
           <div className="fade-up flex flex-wrap gap-3" style={{ animationDelay: "0.45s" }}>
             <Btn href="/contact" cursor="Quote">Get a free quote <span className="transition-transform duration-500 group-hover:rotate-45">↗</span></Btn>

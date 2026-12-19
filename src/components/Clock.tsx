@@ -11,5 +11,5 @@ export default function Clock({ className = "" }: { className?: string }) {
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
   }, []);
-  return <span className={`tabular-nums ${className}`} suppressHydrationWarning>{time || "—"}</span>;
+  return <span className={`tabular-nums ${className}`} suppressHydrationWarning>{time || "--:--"}</span>;
 }

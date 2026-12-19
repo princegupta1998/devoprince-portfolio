@@ -16,7 +16,7 @@ export default function StackPlayground() {
       <div className="absolute left-5 top-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-mute">
         <span className="h-1.5 w-1.5 rounded-full bg-ember" /> Drag to play
       </div>
-      <div className="absolute bottom-5 right-5 font-mono text-[11px] text-dim">npm run build — ✓ fast</div>
+      <div className="absolute bottom-5 right-5 font-mono text-[11px] text-dim">npm run build ✓ fast</div>
       {chips.map((t, i) => {
         const col = i % 3;
         const row = Math.floor(i / 3);

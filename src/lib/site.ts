@@ -36,27 +36,27 @@ export const services: Service[] = [
     slug: "website-development",
     icon: "web",
     title: "Website Development",
-    short: "Business websites, landing pages and portfolios — designed, built and launched to win you customers.",
+    short: "Business websites, landing pages and portfolios, designed and built to win you customers.",
     seoTitle: "Freelance Website Developer in India | Prince Gupta",
     metaDescription:
       "Get a fast, SEO-ready business website from a freelance web developer in India. Custom Next.js or WordPress builds, responsive design and a free quote.",
-    h1: "Website Development Services — Custom & WordPress Websites",
+    h1: "Website Development Services: Custom & WordPress Websites",
     keywords: ["website development services", "freelance website developer India", "business website design", "WordPress website developer", "custom website development", "landing page developer"],
     about: [
-      "A business website is often the first impression a customer gets, so it has to load fast, look trustworthy on a phone and make the next step obvious. As a freelance website developer in India, I design and build business websites, landing pages and portfolios that do exactly that — on WordPress with Elementor Pro when you want to edit everything yourself, or as a custom Next.js site when speed and flexibility matter most.",
-      "Every website includes responsive design, on-page SEO, schema markup, Google Analytics and Search Console setup, and speed optimization before launch. You get a site that ranks, converts visitors into enquiries and stays easy to manage — without paying agency overheads.",
+      "A business website is often the first impression a customer gets, so it has to load fast, look trustworthy on a phone and make the next step obvious. As a freelance website developer in India, I design and build business websites, landing pages and portfolios that do exactly that, on WordPress with Elementor Pro when you want to edit everything yourself, or as a custom Next.js site when speed and flexibility matter most.",
+      "Every website includes responsive design, on-page SEO, schema markup, Google Analytics and Search Console setup, and speed optimization before launch. You get a site that ranks, converts visitors into enquiries and stays easy to manage, without paying agency overheads.",
     ],
     headline: "A website that works as hard as you do",
     intro:
-      "From a one-page landing page to a full business website, I handle everything — UI design or Figma-to-code, development, SEO setup and launch. You get a fast, mobile-first site that's easy to update and built to turn visitors into enquiries.",
+      "From a one-page landing page to a full business website, I handle everything: UI design or Figma-to-code, development, SEO setup and launch. You get a fast, mobile-first site that's easy to update and built to turn visitors into enquiries.",
     outcomes: [
       { title: "Built to convert", body: "Clear messaging, strong calls to action, WhatsApp and enquiry forms placed where visitors actually decide." },
-      { title: "Easy to manage", body: "Edit text, images and pages yourself — no developer needed for everyday updates." },
+      { title: "Easy to manage", body: "Edit text, images and pages yourself. No developer needed for everyday updates." },
       { title: "Fast & findable", body: "Speed-optimised from day one with on-page SEO, schema and sitemaps already in place." },
     ],
     deliverables: [
       "UI/UX design, or pixel-perfect build from your Figma",
-      "Fully responsive — mobile, tablet and desktop",
+      "Fully responsive on mobile, tablet and desktop",
       "WordPress (Elementor Pro) or custom Next.js build",
       "Contact forms, WhatsApp chat and lead capture",
       "On-page SEO, schema markup and XML sitemap",
@@ -79,7 +79,7 @@ export const services: Service[] = [
       },
       {
         q: "How long does a website take?",
-        a: "A landing page usually takes a few days; a 5–10 page business website typically takes 2–4 weeks depending on content and revisions. You'll get a clear timeline before we start.",
+        a: "A landing page usually takes a few days; a 5 to 10 page business website typically takes 2 to 4 weeks depending on content and revisions. You'll get a clear timeline before we start.",
       },
     ],
   },
@@ -91,24 +91,24 @@ export const services: Service[] = [
     seoTitle: "E-commerce Website Development | WooCommerce Expert",
     metaDescription:
       "Launch a fast, secure WooCommerce store with Razorpay, Stripe or COD payments, shipping and GST, and product pages built to convert. Get a free quote.",
-    h1: "E-commerce Website Development — WooCommerce & Custom Online Stores",
+    h1: "E-commerce Website Development: WooCommerce & Custom Online Stores",
     keywords: ["ecommerce website development", "WooCommerce developer India", "online store development", "ecommerce website developer", "WooCommerce website design", "Razorpay integration"],
     about: [
       "An e-commerce website has one job: make buying easy. I build WooCommerce and custom online stores with a clean product catalogue, trusted payment gateways like Razorpay, Stripe, PayPal and Cash on Delivery, accurate shipping and GST rules, and product pages designed around how your customers shop on mobile.",
-      "With WooCommerce you own your store outright — no monthly platform fees and full control over your data. Every store is speed-optimized, tracked with GA4 and Meta Pixel, and handed over with training so you can manage products, orders and offers yourself.",
+      "With WooCommerce you own your store outright, with no monthly platform fees and full control over your data. Every store is speed-optimized, tracked with GA4 and Meta Pixel, and handed over with training so you can manage products, orders and offers yourself.",
     ],
     headline: "An online store that's easy to buy from",
     intro:
-      "I build e-commerce websites on WooCommerce (or a custom stack) with everything a store needs on day one — product catalogue, secure payments, shipping rules, order emails and fast product pages that keep shoppers moving to checkout.",
+      "I build e-commerce websites on WooCommerce (or a custom stack) with everything a store needs on day one: product catalogue, secure payments, shipping rules, order emails and fast product pages that keep shoppers moving to checkout.",
     outcomes: [
       { title: "Smooth checkout", body: "Fewer steps, trusted payment options and mobile-first layouts that reduce cart abandonment." },
-      { title: "You own everything", body: "No monthly platform fees with WooCommerce — your store, your data, your hosting." },
+      { title: "You own everything", body: "No monthly platform fees with WooCommerce. Your store, your data, your hosting." },
       { title: "Ready to scale", body: "Clean structure for hundreds of products, variations, coupons and future integrations." },
     ],
     deliverables: [
       "Store design and conversion-focused product pages",
       "Product catalogue, categories, variations and filters",
-      "Payment gateways — Razorpay, Stripe, PayPal, COD",
+      "Payment gateways: Razorpay, Stripe, PayPal, COD",
       "Shipping zones, taxes/GST and order notifications",
       "Coupons, offers and abandoned-cart setup",
       "Meta Pixel, GA4 e-commerce tracking",
@@ -121,16 +121,16 @@ export const services: Service[] = [
     billing: "Project",
     faqs: [
       {
-        q: "WooCommerce or Shopify — which is better for me?",
+        q: "WooCommerce or Shopify: which is better for me?",
         a: "Shopify is quicker to launch and fully managed, with a monthly fee. WooCommerce gives you full ownership and flexibility with no platform fee, but needs hosting and maintenance. I build on both and will suggest the best fit for your budget and plans.",
       },
       {
         q: "Which payment gateways can you integrate?",
-        a: "Razorpay, PayU, Cashfree, Stripe, PayPal and Cash on Delivery are the most common — I can set up any gateway that supports your platform.",
+        a: "Razorpay, PayU, Cashfree, Stripe, PayPal and Cash on Delivery are the most common. I can set up any gateway that supports your platform.",
       },
       {
         q: "Can you migrate my existing store?",
-        a: "Yes — products, categories, customers and orders can be migrated with SEO-safe redirects so you don't lose existing rankings.",
+        a: "Yes. Products, categories, customers and orders can be migrated with SEO-safe redirects so you don't lose existing rankings.",
       },
     ],
   },
@@ -142,22 +142,22 @@ export const services: Service[] = [
     seoTitle: "Shopify Developer for Hire in India | Store Setup",
     metaDescription:
       "Hire a freelance Shopify developer for store setup, theme customization, custom Liquid sections, apps and speed optimization. Launch a store that sells.",
-    h1: "Shopify Store Development — Freelance Shopify Developer",
+    h1: "Shopify Store Development by a Freelance Shopify Developer",
     keywords: ["Shopify developer India", "hire Shopify developer", "Shopify store setup", "Shopify theme customization", "Shopify expert", "custom Shopify sections"],
     about: [
-      "Shopify is the fastest way to start selling online, but most stores look like the theme they started from. As a freelance Shopify developer I customise Online Store 2.0 themes, build custom Liquid sections and metafields, and set up payments, shipping, taxes and apps — so your store looks like your brand and feels premium.",
+      "Shopify is the fastest way to start selling online, but most stores look like the theme they started from. As a freelance Shopify developer I customise Online Store 2.0 themes, build custom Liquid sections and metafields, and set up payments, shipping, taxes and apps, so your store looks like your brand and feels premium.",
       "I've built and redesigned Shopify stores for fashion, handloom, jewellery and wellness brands. Every store is tuned for speed, with heavy apps replaced by lightweight code where possible, because a faster store converts more visitors into customers.",
     ],
     headline: "A Shopify store that looks like your brand, not a template",
     intro:
-      "Whether you're launching your first Shopify store or upgrading an existing one, I customise themes, build custom Liquid sections, set up apps, payments and shipping, and tune performance — so your store feels premium and loads fast.",
+      "Whether you're launching your first Shopify store or upgrading an existing one, I customise themes, build custom Liquid sections, set up apps, payments and shipping, and tune performance, so your store feels premium and loads fast.",
     outcomes: [
-      { title: "Launch faster", body: "A complete, ready-to-sell store — products, collections, policies and payments all configured." },
+      { title: "Launch faster", body: "A complete, ready-to-sell store with products, collections, policies and payments all configured." },
       { title: "Stand out", body: "Custom sections and layouts built in Liquid, not stacked apps that slow your store down." },
       { title: "Sell more", body: "Product pages, upsells and trust elements designed around how your customers buy." },
     ],
     deliverables: [
-      "Store setup — products, collections, menus and policies",
+      "Store setup: products, collections, menus and policies",
       "Theme customisation (Dawn and premium themes)",
       "Custom Liquid sections and metafields",
       "Payments, shipping, taxes and domain setup",
@@ -181,7 +181,7 @@ export const services: Service[] = [
       },
       {
         q: "Do you help after the store goes live?",
-        a: "Yes — I offer monthly store management for product uploads, banners, campaigns and ongoing improvements.",
+        a: "Yes. I offer monthly store management for product uploads, banners, campaigns and ongoing improvements.",
       },
     ],
   },
@@ -192,7 +192,7 @@ export const services: Service[] = [
     short: "SaaS products, admin panels and internal tools built with React, Next.js and Supabase.",
     seoTitle: "Next.js & React Web App Developer | SaaS & Dashboards",
     metaDescription:
-      "Custom web apps, SaaS MVPs, admin dashboards and internal tools built with React, Next.js, TypeScript and Supabase — secure auth, roles and fast deploys.",
+      "Custom web apps, SaaS MVPs, admin dashboards and internal tools built with React, Next.js, TypeScript and Supabase, with secure auth, roles and fast deploys.",
     h1: "Web App, SaaS & Dashboard Development with React & Next.js",
     keywords: ["Next.js developer India", "React developer for hire", "SaaS MVP development", "custom dashboard development", "web application development", "Supabase developer"],
     about: [
@@ -201,7 +201,7 @@ export const services: Service[] = [
     ],
     headline: "Custom software for the way your business actually works",
     intro:
-      "When off-the-shelf tools don't fit, I build web applications from scratch — SaaS MVPs, admin dashboards, client portals and internal tools with secure authentication, role-based access and clean, fast interfaces.",
+      "When off-the-shelf tools don't fit, I build web applications from scratch: SaaS MVPs, admin dashboards, client portals and internal tools with secure authentication, role-based access and clean, fast interfaces.",
     outcomes: [
       { title: "Replace spreadsheets", body: "Turn scattered sheets and manual steps into one reliable system your team actually uses." },
       { title: "Secure by design", body: "Authentication, roles and row-level security so every user sees only what they should." },
@@ -232,7 +232,7 @@ export const services: Service[] = [
       },
       {
         q: "Can you work on an existing React or Next.js project?",
-        a: "Yes — I can pick up an existing codebase, fix issues, add features or improve performance.",
+        a: "Yes. I can pick up an existing codebase, fix issues, add features or improve performance.",
       },
     ],
   },
@@ -240,22 +240,22 @@ export const services: Service[] = [
     slug: "website-speed-optimization",
     icon: "bolt",
     title: "Speed Optimization",
-    short: "Make slow websites super-fast — better Core Web Vitals, PageSpeed scores and conversions.",
+    short: "Make slow websites super-fast, with better Core Web Vitals, PageSpeed scores and conversions.",
     seoTitle: "Website Speed Optimization Service | Core Web Vitals",
     metaDescription:
       "Slow website? Get expert speed optimization for WordPress, WooCommerce and Shopify. Fix Core Web Vitals, boost PageSpeed scores and lift conversions.",
-    h1: "Website Speed Optimization — Core Web Vitals & PageSpeed Fixes",
+    h1: "Website Speed Optimization: Core Web Vitals & PageSpeed Fixes",
     keywords: ["website speed optimization", "Core Web Vitals optimization", "PageSpeed Insights optimization", "WordPress speed optimization", "Shopify speed optimization", "improve website loading speed"],
     about: [
-      "Website speed directly affects how many visitors stay, buy and enquire — and Core Web Vitals are part of how Google ranks pages. I've optimized load times across a portfolio of 100+ production websites, so I know where the real bottlenecks hide: oversized images, render-blocking scripts, page-builder bloat, too many plugins or apps, and weak caching.",
-      "Speed optimization starts with a full audit of LCP, INP and CLS, followed by fixes at every layer — images, code, caching with LiteSpeed, WP Rocket or Nginx, and a Cloudflare CDN. You get a before-and-after PageSpeed report showing exactly what changed.",
+      "Website speed directly affects how many visitors stay, buy and enquire, and Core Web Vitals are part of how Google ranks pages. I've optimized load times across a portfolio of 100+ production websites, so I know where the real bottlenecks hide: oversized images, render-blocking scripts, page-builder bloat, too many plugins or apps, and weak caching.",
+      "Speed optimization starts with a full audit of LCP, INP and CLS, followed by fixes at every layer: images, code, caching with LiteSpeed, WP Rocket or Nginx, and a Cloudflare CDN. You get a before-and-after PageSpeed report showing exactly what changed.",
     ],
     headline: "Every second of loading costs you customers",
     intro:
-      "Slow sites lose visitors before they ever see your offer, and Google notices too. I diagnose exactly what's slowing your site — heavy images, render-blocking scripts, bloated plugins or apps, weak caching — and fix it, with a before-and-after report.",
+      "Slow sites lose visitors before they ever see your offer, and Google notices too. I diagnose exactly what's slowing your site (heavy images, render-blocking scripts, bloated plugins or apps, weak caching) and fix it, with a before-and-after report.",
     outcomes: [
       { title: "Faster load times", body: "Pages that appear instantly on mobile data, not just on office Wi-Fi." },
-      { title: "Better rankings", body: "Core Web Vitals are a Google ranking signal — green scores help you compete." },
+      { title: "Better rankings", body: "Core Web Vitals are a Google ranking signal, so green scores help you compete." },
       { title: "More conversions", body: "Faster pages keep shoppers and leads moving instead of bouncing back to search." },
     ],
     deliverables: [
@@ -263,7 +263,7 @@ export const services: Service[] = [
       "Image compression and WebP/AVIF conversion",
       "Lazy loading and critical CSS",
       "Script, plugin and app clean-up",
-      "Caching setup — LiteSpeed, WP Rocket, Nginx",
+      "Caching setup with LiteSpeed, WP Rocket or Nginx",
       "CDN setup with Cloudflare",
       "Database and server-level tuning",
       "Before/after report with scores",
@@ -275,7 +275,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Can you guarantee a 100 PageSpeed score?",
-        a: "No honest developer can guarantee a perfect score — it depends on your hosting, theme and third-party scripts. I target green Core Web Vitals and a 90+ mobile score, and you'll see real before-and-after numbers.",
+        a: "No honest developer can guarantee a perfect score, because it depends on your hosting, theme and third-party scripts. I target green Core Web Vitals and a 90+ mobile score, and you'll see real before-and-after numbers.",
       },
       {
         q: "Will speed optimization break my website?",
@@ -295,25 +295,25 @@ export const services: Service[] = [
     seoTitle: "SEO Services by a Freelance SEO Expert in India",
     metaDescription:
       "Freelance SEO services in India: technical SEO audits, on-page optimization, schema markup, local SEO and Search Console fixes that grow organic traffic.",
-    h1: "SEO Services — Technical, On-Page & Local SEO",
+    h1: "SEO Services: Technical, On-Page & Local SEO",
     keywords: ["SEO services India", "freelance SEO expert", "technical SEO audit", "on-page SEO services", "local SEO services", "SEO for small business"],
     about: [
-      "Good SEO starts with a website Google can crawl, understand and trust. Because I'm a developer, I fix technical SEO at the code level — indexing errors, site structure, redirects, Core Web Vitals and structured data — instead of just changing plugin settings.",
+      "Good SEO starts with a website Google can crawl, understand and trust. Because I'm a developer, I fix technical SEO at the code level: indexing errors, site structure, redirects, Core Web Vitals and structured data, instead of just changing plugin settings.",
       "On top of that foundation I handle keyword research, on-page optimization of titles, headings and content, schema markup for your business, products and FAQs, and local SEO with Google Business Profile. Monthly plans include a clear report on rankings, traffic and the work completed.",
     ],
     headline: "Get found by people already searching for you",
     intro:
-      "Most SEO problems are technical — slow pages, indexing errors, missing schema, poor structure. As a developer, I fix the foundation properly, then optimise your pages and local presence so Google understands exactly what you offer and who you serve.",
+      "Most SEO problems are technical: slow pages, indexing errors, missing schema and poor structure. As a developer, I fix the foundation properly, then optimise your pages and local presence so Google understands exactly what you offer and who you serve.",
     outcomes: [
-      { title: "A solid technical base", body: "Crawling, indexing, site structure and speed fixed at the code level — not just plugin settings." },
+      { title: "A solid technical base", body: "Crawling, indexing, site structure and speed fixed at the code level, not just in plugin settings." },
       { title: "Pages that rank", body: "Keyword-mapped titles, headings and content structure for every important page." },
-      { title: "Clear reporting", body: "Simple monthly updates on rankings, traffic and what was done — no jargon." },
+      { title: "Clear reporting", body: "Simple monthly updates on rankings, traffic and what was done, without jargon." },
     ],
     deliverables: [
       "Technical SEO audit and fixes",
       "Keyword research and page mapping",
-      "On-page optimization — titles, meta, headings, links",
-      "Schema markup — business, product, FAQ, article",
+      "On-page optimization of titles, meta, headings and links",
+      "Schema markup for business, product, FAQ and article",
       "Google Search Console & GA4 setup",
       "Local SEO and Google Business Profile",
       "Indexing, redirects and 404 clean-up",
@@ -326,7 +326,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "How long does SEO take to show results?",
-        a: "Technical fixes can show impact within weeks, but competitive rankings usually take 3–6 months of consistent work. Anyone promising #1 in a week isn't being honest.",
+        a: "Technical fixes can show impact within weeks, but competitive rankings usually take 3 to 6 months of consistent work. Anyone promising #1 in a week isn't being honest.",
       },
       {
         q: "Do you offer one-time SEO or monthly plans?",
@@ -334,7 +334,7 @@ export const services: Service[] = [
       },
       {
         q: "Can you do SEO on a site you didn't build?",
-        a: "Yes — WordPress, WooCommerce, Shopify or custom sites. I start with an audit so we know exactly what to fix first.",
+        a: "Yes, on WordPress, WooCommerce, Shopify or custom sites. I start with an audit so we know exactly what to fix first.",
       },
     ],
   },
@@ -342,11 +342,11 @@ export const services: Service[] = [
     slug: "website-maintenance",
     icon: "shield",
     title: "Website Maintenance",
-    short: "Updates, backups, security, fixes and hosting — so your website never becomes a worry.",
+    short: "Updates, backups, security, fixes and hosting, so your website never becomes a worry.",
     seoTitle: "Website Maintenance Services | WordPress Care Plans",
     metaDescription:
       "Monthly website maintenance for WordPress and WooCommerce: updates, backups, security and uptime monitoring, bug fixes, content edits and hosting care.",
-    h1: "Website Maintenance Services — Updates, Backups & Security",
+    h1: "Website Maintenance Services: Updates, Backups & Security",
     keywords: ["website maintenance services", "WordPress maintenance India", "website support plan", "WordPress security", "website backup service", "website care plan"],
     about: [
       "A website needs regular care to stay fast, secure and working. My monthly maintenance plans cover WordPress core, theme and plugin updates, scheduled backups, uptime and security monitoring, malware scans and the small fixes and content changes every business needs.",
@@ -354,11 +354,11 @@ export const services: Service[] = [
     ],
     headline: "Your website, looked after every month",
     intro:
-      "Websites break quietly — an outdated plugin, an expired SSL, a hacked page you hear about from a customer. With a monthly care plan, I keep your site updated, backed up, secure and fast, and handle your change requests so you can focus on the business.",
+      "Websites break quietly: an outdated plugin, an expired SSL, a hacked page you hear about from a customer. With a monthly care plan, I keep your site updated, backed up, secure and fast, and handle your change requests so you can focus on the business.",
     outcomes: [
       { title: "Peace of mind", body: "Regular backups and monitoring mean problems are caught early and fixed fast." },
       { title: "Always secure", body: "Core, theme and plugin updates applied safely, with security hardening and malware checks." },
-      { title: "A developer on call", body: "Content updates and small fixes handled quickly — no hunting for help when something breaks." },
+      { title: "A developer on call", body: "Content updates and small fixes handled quickly, with no hunting for help when something breaks." },
     ],
     deliverables: [
       "WordPress core, theme and plugin updates",
@@ -381,10 +381,10 @@ export const services: Service[] = [
       },
       {
         q: "Can you also host my website?",
-        a: "Yes — I can set up and manage reliable hosting for your site, including domain, SSL and email configuration.",
+        a: "Yes. I can set up and manage reliable hosting for your site, including domain, SSL and email configuration.",
       },
       {
-        q: "My site was hacked — can you help?",
+        q: "My site was hacked. Can you help?",
         a: "Yes. I'll clean the malware, restore from a safe backup where possible, patch the cause and harden the site to prevent it happening again.",
       },
     ],
@@ -393,19 +393,19 @@ export const services: Service[] = [
     slug: "shopify-woocommerce-store-management",
     icon: "store",
     title: "Store Management",
-    short: "Ongoing Shopify & WooCommerce management — products, campaigns, apps and fixes, handled monthly.",
+    short: "Ongoing Shopify & WooCommerce management: products, campaigns, apps and fixes, handled monthly.",
     seoTitle: "Shopify & WooCommerce Store Management Services",
     metaDescription:
       "Monthly Shopify and WooCommerce store management: product uploads, collections, sale banners, discount setup, app fixes and store health checks.",
-    h1: "Shopify & WooCommerce Store Management — Monthly Plans",
+    h1: "Shopify & WooCommerce Store Management Services",
     keywords: ["Shopify store management", "WooCommerce store management", "ecommerce store management services", "Shopify virtual assistant", "product upload services", "Shopify maintenance"],
     about: [
-      "Running an online store means a constant stream of small backend tasks — new products, price changes, festive sale banners, discount codes, broken apps. With monthly store management, I handle the day-to-day of your Shopify or WooCommerce store so campaigns go live on time and the store keeps performing.",
+      "Running an online store means a constant stream of small backend tasks: new products, price changes, festive sale banners, discount codes, broken apps. With monthly store management, I handle the day-to-day of your Shopify or WooCommerce store so campaigns go live on time and the store keeps performing.",
       "Send tasks over WhatsApp or email and get a clear update when each is done. Plans include product and collection updates, campaign setup, app troubleshooting, order-flow checks and ongoing speed and SEO upkeep.",
     ],
     headline: "Run your store without running the backend",
     intro:
-      "Product launches, festive sales, new banners, broken apps — running an online store means constant small tasks. I manage the day-to-day of your Shopify or WooCommerce store on a monthly plan, so updates go live on time and the store keeps performing.",
+      "Product launches, festive sales, new banners, broken apps: running an online store means constant small tasks. I manage the day-to-day of your Shopify or WooCommerce store on a monthly plan, so updates go live on time and the store keeps performing.",
     outcomes: [
       { title: "Always up to date", body: "New products, prices, collections and offers live exactly when you need them." },
       { title: "Campaigns on time", body: "Sale banners, discount codes and landing sections ready before the campaign starts." },
@@ -428,11 +428,11 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Do you manage both Shopify and WooCommerce?",
-        a: "Yes — I've built and managed stores on both platforms and can take over an existing store at any stage.",
+        a: "Yes. I've built and managed stores on both platforms and can take over an existing store at any stage.",
       },
       {
         q: "How do I send you tasks?",
-        a: "Over WhatsApp or email — whatever's easiest. Tasks are tracked and you get a clear update when each one is done.",
+        a: "Over WhatsApp or email, whichever is easiest. Tasks are tracked and you get a clear update when each one is done.",
       },
       {
         q: "Is there a minimum commitment?",
@@ -447,11 +447,11 @@ export const services: Service[] = [
     short: "Custom tools, AI integrations and workflow automations that save your team hours every week.",
     seoTitle: "AI & Automation Services | Custom Tools & Chatbots",
     metaDescription:
-      "Custom AI integrations, website chatbots, internal tools and workflow automation — forms, CRM, Slack, Sheets and email — that save your team hours weekly.",
-    h1: "AI & Automation Services — Custom Tools, Chatbots & Workflows",
+      "Custom AI integrations, website chatbots, internal tools and workflow automation (forms, CRM, Slack, Sheets, email) that save your team hours every week.",
+    h1: "AI & Automation Services: Custom Tools, Chatbots & Workflows",
     keywords: ["AI automation services", "business process automation", "AI chatbot for website", "workflow automation developer", "Zapier Make n8n expert", "OpenAI API integration"],
     about: [
-      "Repetitive work — copying data between tools, sending the same updates, answering the same questions — is exactly what software should do for you. I build workflow automations that connect your website forms, CRM, Google Sheets, Slack, email and WhatsApp, plus custom internal tools when off-the-shelf options don't fit.",
+      "Repetitive work like copying data between tools, sending the same updates and answering the same questions is exactly what software should do for you. I build workflow automations that connect your website forms, CRM, Google Sheets, Slack, email and WhatsApp, plus custom internal tools when off-the-shelf options don't fit.",
       "Where AI genuinely helps, I integrate it through the OpenAI and Claude APIs: website chat assistants, content helpers and smart search. Keys stay on the server, only the data each feature needs is sent, and everything is documented for your team.",
     ],
     headline: "Let software do the repetitive work",
@@ -459,11 +459,11 @@ export const services: Service[] = [
       "If your team copies data between tools, sends the same updates by hand or answers the same questions every day, it can be automated. I build custom internal tools, AI-powered features and integrations that connect your website, forms, CRM, Slack and spreadsheets.",
     outcomes: [
       { title: "Hours saved weekly", body: "Manual, repetitive steps replaced by reliable automations that run on their own." },
-      { title: "AI where it helps", body: "Practical AI features — content helpers, smart search, chat assistants — not gimmicks." },
+      { title: "AI where it helps", body: "Practical AI features like content helpers, smart search and chat assistants. No gimmicks." },
       { title: "Tools that fit", body: "Built around your exact workflow instead of forcing your team into generic software." },
     ],
     deliverables: [
-      "Workflow audit — find what to automate",
+      "Workflow audit to find what to automate",
       "Form → CRM / Sheets / email automations",
       "Slack and WhatsApp notifications",
       "AI chat assistants for your website",
@@ -479,7 +479,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "What kind of tasks can be automated?",
-        a: "Lead routing, notifications, reports, data entry between tools, content workflows, screenshots and audits — if it follows a pattern, it can usually be automated.",
+        a: "Lead routing, notifications, reports, data entry between tools, content workflows, screenshots and audits. If it follows a pattern, it can usually be automated.",
       },
       {
         q: "Do I need technical knowledge to use the tools?",
@@ -487,7 +487,7 @@ export const services: Service[] = [
       },
       {
         q: "Is my data safe with AI tools?",
-        a: "Yes — I use official APIs, keep keys on the server, and only send the data each feature actually needs.",
+        a: "Yes. I use official APIs, keep keys on the server, and only send the data each feature actually needs.",
       },
     ],
   },
@@ -524,12 +524,12 @@ export const caseStudies: CaseStudy[] = [
     category: "SaaS & Web Apps",
     kind: "SaaS tool · Automation",
     year: "2026",
-    summary: "A free website screenshot platform — paste a URL, pick devices and get full-page captures in one click.",
+    summary: "A free website screenshot platform. Paste a URL, pick devices and get full-page captures in one click.",
     challenge:
-      "A web team was capturing full-page screenshots of dozens of websites by hand — desktop, tablet and mobile for every key page. It was slow, inconsistent and ate hours that should have gone into real work.",
+      "A web team was capturing full-page screenshots of dozens of websites by hand, on desktop, tablet and mobile, for every key page. It was slow, inconsistent and ate hours that should have gone into real work.",
     solution:
-      "I designed and built PageFrame, a public web app where anyone can enter a URL, choose devices and download full-page captures. No sign-up and no payments — just a fast, focused tool deployed on Vercel.",
-    features: ["Full-page captures for desktop, tablet and mobile", "One-click multi-device workflow", "No account needed — zero friction", "Deployed on Vercel's edge network"],
+      "I designed and built PageFrame, a public web app where anyone can enter a URL, choose devices and download full-page captures. No sign-up and no payments, just a fast, focused tool deployed on Vercel.",
+    features: ["Full-page captures for desktop, tablet and mobile", "One-click multi-device workflow", "No account needed, zero friction", "Deployed on Vercel's edge network"],
     result: "The team now shares one link on Slack and captures in a click what used to take an afternoon of manual screenshots.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
     live: "https://pageframe-lake.vercel.app/",
@@ -543,7 +543,7 @@ export const caseStudies: CaseStudy[] = [
     category: "SaaS & Web Apps",
     kind: "Dashboard · Internal platform",
     year: "2026",
-    summary: "A company operating system for a digital agency — services, pricing, team, clients, expenses and earnings in one place.",
+    summary: "A company operating system for a digital agency: services, pricing, team, clients, expenses and earnings in one place.",
     challenge:
       "A growing digital agency ran its services, pricing, team roles, clients, tools and finances across scattered spreadsheets. Nobody had one reliable view of how the business was doing.",
     solution:
@@ -566,7 +566,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "The agency needed a credible website to win international clients and white-label partners, plus a blog its SEO and content team could publish to without waiting on a developer.",
     solution:
-      "I built a custom Next.js website with structured SEO on every page and connected Sanity as a headless CMS for the blog — replacing a separate WordPress blog subdomain with one fast, unified site.",
+      "I built a custom Next.js website with structured SEO on every page and connected Sanity as a headless CMS for the blog, replacing a separate WordPress blog subdomain with one fast, unified site.",
     features: ["Custom Next.js marketing site", "Sanity-powered blog", "Technical SEO and schema", "GitHub → Vercel deployments"],
     result: "One fast site for both sales pages and content, with publishing fully in the content team's hands.",
     stack: ["Next.js", "TypeScript", "Sanity", "Tailwind CSS", "Vercel"],
@@ -583,7 +583,7 @@ export const caseStudies: CaseStudy[] = [
     year: "2025",
     summary: "A work-from-home request and approval system for a ~20-person IT team, with Slack and email notifications.",
     challenge:
-      "Work-from-home requests in a ~20-person IT team were handled over chat and memory — no record, no clear approvals, and managers missing requests.",
+      "Work-from-home requests in a ~20-person IT team were handled over chat and memory, with no record, no clear approvals and managers missing requests.",
     solution:
       "I built a web app with separate portals for employees and approvers, a clear approval workflow, Slack and email notifications at every step, and row-level security so each person sees only their own data.",
     features: ["Role-based portals", "Approval workflow", "Slack + email notifications", "PostgreSQL row-level security"],
@@ -659,21 +659,21 @@ export const clientProjects: ClientProject[] = [
 
 export const about = {
   intro:
-    "I'm Prince Gupta — a freelance web developer based in Noida (Delhi NCR), India. For 5+ years I've built websites, online stores and web apps for businesses in India, Canada, the UAE, Portugal and South Africa. You work directly with me, from the first call to launch and beyond.",
+    "I'm Prince Gupta, a freelance web developer based in Noida (Delhi NCR), India. For 5+ years I've built websites, online stores and web apps for businesses in India, Canada, the UAE, Portugal and South Africa. You work directly with me, from the first call to launch and beyond.",
   story: [
-    "I started in 2022 as an intern at a web agency and was shipping live client sites within weeks. Over the next few years I grew into a full stack developer and team lead, building 50+ websites there — the fastest went from brief to live in five hours.",
+    "I started in 2022 as an intern at a web agency and was shipping live client sites within weeks. Over the next few years I grew into a full stack developer and team lead, building 50+ websites there. The fastest went from brief to live in five hours.",
     "Since then I've worked across WordPress, WooCommerce, Shopify and modern React/Next.js, and today I also look after a portfolio of 100+ production websites: building, auditing, speeding up and keeping them healthy.",
     "That mix is what clients get: the speed and practicality of someone who has shipped a lot of real websites, and the engineering depth to build custom apps when a template won't do.",
   ],
 };
 
 export const whyMe = [
-  { title: "Direct communication", body: "You talk to the developer building your project — no account managers, no lost messages." },
+  { title: "Direct communication", body: "You talk to the developer building your project. No account managers, no lost messages." },
   { title: "Speed is built in", body: "Every site is tuned for Core Web Vitals and super-fast loading before it goes live." },
-  { title: "SEO-ready from day one", body: "Clean structure, metadata, schema and sitemaps — not bolted on later." },
-  { title: "Fair, clear pricing", body: "Fixed quotes for projects, simple monthly plans — no agency overheads." },
+  { title: "SEO-ready from day one", body: "Clean structure, metadata, schema and sitemaps, not bolted on later." },
+  { title: "Fair, clear pricing", body: "Fixed quotes for projects and simple monthly plans, with no agency overheads." },
   { title: "Support after launch", body: "Maintenance, fixes and improvements from the person who knows your code." },
-  { title: "Any platform", body: "WordPress, WooCommerce, Shopify or custom Next.js — I'll recommend what fits, not what's easiest for me." },
+  { title: "Any platform", body: "WordPress, WooCommerce, Shopify or custom Next.js. I'll recommend what fits, not what's easiest for me." },
 ];
 
 export const comparison = {
@@ -706,7 +706,7 @@ export const engagement = [
 
 export const workflow = [
   { title: "Discovery call", body: "A free 20-minute call to understand your goals, audience and budget." },
-  { title: "Proposal & quote", body: "A clear scope, timeline and fixed price — no hidden costs." },
+  { title: "Proposal & quote", body: "A clear scope, timeline and fixed price, with no hidden costs." },
   { title: "Design & build", body: "Regular previews so you see progress and give feedback early." },
   { title: "Launch", body: "Testing, speed optimization, SEO setup and a smooth go-live." },
   { title: "Support", body: "Training, fixes and an optional monthly care plan." },
@@ -728,20 +728,20 @@ export const experience = [
   {
     company: "BrightRays",
     role: "Developer",
-    period: "Oct 2025 — Present",
+    period: "Oct 2025 to Present",
     body: "Figma-to-production builds, internal tools for auditing, Slack notifications and activity logging, and pre-launch audits across a 100+ site portfolio.",
   },
   {
     company: "Binmark IT Consultancy",
     role: "Full Stack Developer & Team Lead",
-    period: "2022 — Sep 2025",
-    body: "Grew from intern to full stack developer and team lead. Built 50+ client websites and stores across WordPress, Shopify and React — the fastest went live in five hours.",
+    period: "2022 to Sep 2025",
+    body: "Grew from intern to full stack developer and team lead. Built 50+ client websites and stores across WordPress, Shopify and React. The fastest went live in five hours.",
   },
 ];
 
 export const education = [
-  { degree: "Master of Computer Applications (MCA)", school: "Chandigarh University", period: "2020 — 2022" },
-  { degree: "Bachelor of Computer Applications (BCA)", school: "Invertis University", period: "2017 — 2020" },
+  { degree: "Master of Computer Applications (MCA)", school: "Chandigarh University", period: "2020 to 2022" },
+  { degree: "Bachelor of Computer Applications (BCA)", school: "Invertis University", period: "2017 to 2020" },
 ];
 
 /**
@@ -766,7 +766,7 @@ export const homeFaqs = [
   },
   {
     q: "Will my website be fast and SEO-friendly?",
-    a: "Yes — speed optimization and on-page SEO setup are part of every build, not optional extras. I target green Core Web Vitals and a 90+ PageSpeed score.",
+    a: "Yes. Speed optimization and on-page SEO setup are part of every build, not optional extras. I target green Core Web Vitals and a 90+ PageSpeed score.",
   },
   {
     q: "How do we get started?",

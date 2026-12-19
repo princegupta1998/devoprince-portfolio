@@ -16,7 +16,7 @@ import { WhatsAppIcon } from "@/components/Icon";
 import { FadeUp, RevealText, SectionLabel } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Prince Gupta — Freelance Web Developer, India",
+  title: "About Prince Gupta | Freelance Web Developer, India",
   description:
     "Meet Prince Gupta, a freelance web developer from Uttar Pradesh, India with 5+ years' experience and 100+ websites, stores and web apps shipped worldwide.",
   path: "/about",
@@ -27,7 +27,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={simplePageSchema("AboutPage", "About", "/about")} />
       <PageHero
-        h1="About Prince Gupta — Freelance Web Developer in India"
+        h1="About Prince Gupta, Freelance Web Developer in India"
         title="Hi, I'm Prince."
         accent="I build for the web."
         lead={about.intro}

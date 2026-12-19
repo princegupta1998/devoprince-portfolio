@@ -26,7 +26,7 @@ export default function Footer() {
 
         <FadeUp className="mt-10 flex flex-col gap-8 md:mt-14 md:flex-row md:items-end md:justify-between">
           <p className="max-w-md text-lg leading-relaxed text-bone/70">
-            Tell me what you need — a new website, a store, faster pages or more traffic. {site.responseTime}.
+            Tell me what you need: a new website, a store, faster pages or more traffic. {site.responseTime}.
           </p>
           <div className="flex flex-wrap gap-3">
             <Btn href="/contact" cursor="Let's go">Get a free quote <span className="transition-transform duration-500 group-hover:rotate-45">↗</span></Btn>
@@ -80,7 +80,7 @@ export default function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-6 font-mono text-[11px] uppercase tracking-wider text-mute sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name} · Freelance Web Developer</p>
-          <p>Built with Next.js — and it&apos;s fast</p>
+          <p>Built with Next.js. And it&apos;s fast.</p>
           <BackToTop />
         </div>
       </div>

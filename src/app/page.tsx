@@ -41,11 +41,11 @@ export default function Home() {
           <SectionLabel index="01" label="Hello" />
           <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-end">
             <h2 id="intro-title" className="text-balance text-[1.9rem] font-medium leading-[1.15] tracking-[-0.03em] sm:text-4xl md:text-5xl lg:text-[3.4rem]">
-              <RevealText text="One developer for your whole website — design, build, speed, SEO and support." stagger={0.025} />
+              <RevealText text="One developer for your whole website: design, build, speed, SEO and support." stagger={0.025} />
             </h2>
             <FadeUp className="space-y-6">
               <p className="text-lg leading-relaxed text-bone/70">
-                I&apos;m a freelance web developer in India helping businesses worldwide as a WordPress developer, Shopify &amp; WooCommerce developer and Next.js developer. No agency layers, no hand-offs — you work directly with me from the first call to launch day and after.
+                I&apos;m a freelance web developer in India helping businesses worldwide as a WordPress developer, Shopify &amp; WooCommerce developer and Next.js developer. No agency layers, no hand-offs. You work directly with me from the first call to launch day and after.
               </p>
               <Link href="/about" className="group inline-flex items-center gap-3 text-sm font-medium">
                 <span className="grid h-10 w-10 place-items-center rounded-full border border-line transition-all duration-500 group-hover:rotate-45 group-hover:border-ember group-hover:bg-ember group-hover:text-ink">↗</span>
@@ -74,7 +74,7 @@ export default function Home() {
               </span>
             </h2>
             <FadeUp className="max-w-sm">
-              <p className="text-ink/60">From a new website to a full online store, faster pages and more Google traffic — pick what you need, or I&apos;ll recommend it.</p>
+              <p className="text-ink/60">From a new website to a full online store, faster pages and more Google traffic. Pick what you need, or I&apos;ll recommend it.</p>
               <Link href="/services" className="mt-5 inline-flex items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">All services ↗</Link>
             </FadeUp>
           </div>

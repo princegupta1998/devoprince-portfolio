@@ -13,7 +13,7 @@ import { FadeUp, SectionLabel } from "@/components/Reveal";
 import Clock from "@/components/Clock";
 
 export const metadata: Metadata = pageMeta({
-  title: "Hire a Freelance Web Developer — Free Quote",
+  title: "Hire a Freelance Web Developer | Free Quote",
   description:
     "Get a free quote for your website, Shopify or WooCommerce store, web app, speed optimization or SEO project. Replies within 24 hours, or chat on WhatsApp.",
   path: "/contact",
@@ -22,7 +22,7 @@ export const metadata: Metadata = pageMeta({
 const next = [
   { t: "I review your request", b: "Within 24 hours you'll get a reply with any quick questions." },
   { t: "Free discovery call", b: "A short call to understand your goals, audience and budget." },
-  { t: "Clear proposal", b: "Fixed scope, timeline and price — no hidden costs." },
+  { t: "Clear proposal", b: "Fixed scope, timeline and price, with no hidden costs." },
 ];
 
 export default function ContactPage() {
@@ -30,7 +30,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={simplePageSchema("ContactPage", "Contact", "/contact")} />
       <PageHero
-        h1="Contact Prince Gupta — Hire a Freelance Web Developer"
+        h1="Contact Prince Gupta: Hire a Freelance Web Developer"
         title="Let's talk about"
         accent="your project"
         lead="Tell me a little about what you need and I'll get back to you with ideas, a timeline and a clear quote. Prefer chatting? WhatsApp is the fastest way to reach me."
@@ -51,7 +51,7 @@ export default function ContactPage() {
                 <span aria-hidden className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-white/30 blur-2xl transition-transform duration-700 group-hover:scale-150" />
                 <WhatsAppIcon className="relative h-10 w-10" />
                 <p className="relative mt-8 text-3xl font-semibold tracking-tight">Chat on WhatsApp</p>
-                <p className="relative mt-1 text-[#062b14]/75">Fastest reply — usually within hours.</p>
+                <p className="relative mt-1 text-[#062b14]/75">Fastest reply, usually within hours.</p>
                 <span className="relative mt-6 inline-flex items-center gap-2 font-medium">Start chat <span className="transition-transform duration-500 group-hover:translate-x-1">→</span></span>
               </a>
             </FadeUp>

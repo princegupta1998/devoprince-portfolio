@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 /** llms.txt — a plain summary for AI search engines and assistants. */
 export function GET() {
   const body = [
-    `# ${site.name} — ${site.role}`,
+    `# ${site.name}, ${site.role}`,
     "",
     `> ${site.description}`,
     "",

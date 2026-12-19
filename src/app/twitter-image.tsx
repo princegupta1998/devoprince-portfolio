@@ -1,6 +1,6 @@
 import { renderOg, ogSize } from "@/lib/og";
 
-export const alt = "Prince Gupta — Freelance Web Developer in India";
+export const alt = "Prince Gupta, Freelance Web Developer in India";
 export const size = ogSize;
 export const contentType = "image/png";
 

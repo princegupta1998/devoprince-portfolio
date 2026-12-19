@@ -54,5 +54,5 @@ export async function submitLead(l: Lead, botcheck = false): Promise<"sent" | "f
 }
 
 export function mailtoLink(l: Lead) {
-  return `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry — ${l.service || "Website"}`)}&body=${encodeURIComponent(leadToText(l))}`;
+  return `mailto:${site.email}?subject=${encodeURIComponent(`Project enquiry: ${l.service || "Website"}`)}&body=${encodeURIComponent(leadToText(l))}`;
 }

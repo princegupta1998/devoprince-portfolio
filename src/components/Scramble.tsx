@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 
-const CHARS = "!<>-_\\/[]{}—=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const CHARS = "!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
 /** Text that scrambles into place on hover (60fps-style micro-interaction). */
 export default function Scramble({ text, className = "" }: { text: string; className?: string }) {

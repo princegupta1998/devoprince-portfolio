@@ -85,7 +85,7 @@ export const categoryColor: Record<WorkCategory, string> = {
   Shopify: "#3DDC97",
 };
 
-export const budgets = ["Under ₹40,000 / $500", "₹40,000 – ₹1.5L / $500 – $2,000", "Above ₹1.5L / $2,000+", "Monthly plan", "Not sure yet"];
+export const budgets = ["Under ₹40,000 / $500", "₹40,000 to ₹1.5L / $500 to $2,000", "Above ₹1.5L / $2,000+", "Monthly plan", "Not sure yet"];
 
 /** Minimal service info that client components (menus, forms) need. */
 export type ServiceLink = { slug: string; title: string; short: string; icon: ServiceIconKey };

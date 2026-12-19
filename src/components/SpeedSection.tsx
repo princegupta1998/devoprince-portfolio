@@ -30,7 +30,7 @@ export default function SpeedSection({ index = "03" }: { index?: string }) {
               <RevealText text="websites, by default." className="block" delay={0.1} />
             </h2>
             <FadeUp className="mt-8 max-w-xl text-lg leading-relaxed text-bone/70">
-              Slow pages lose customers and rankings. Every site I build — or fix — is tuned for speed before it goes live, so it loads instantly on a phone in a busy market, not just on office Wi-Fi.
+              Slow pages lose customers and rankings. Every site I build or fix is tuned for speed before it goes live, so it loads instantly on a phone in a busy market, not just on office Wi-Fi.
             </FadeUp>
             <ul className="mt-10 grid gap-3 sm:grid-cols-2">
               {checklist.map((c, i) => (
@@ -58,7 +58,7 @@ export default function SpeedSection({ index = "03" }: { index?: string }) {
                   </div>
                 ))}
               </div>
-              <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-wider text-dim">Google&apos;s “good” thresholds — what every build aims for</p>
+              <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-wider text-dim">Google&apos;s “good” thresholds, what every build aims for</p>
             </div>
           </FadeUp>
         </div>

@@ -20,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = caseStudyBySlug((await params).slug);
   if (!c) return {};
-  return pageMeta({ title: `${c.title} Case Study — ${c.category} | Prince Gupta`.replace(" | Prince Gupta", c.title.length > 16 ? "" : " | Prince Gupta"), description: `${c.summary} Built with ${c.stack.slice(0, 3).join(", ")}.`.slice(0, 160), path: `/work/${c.slug}` });
+  return pageMeta({ title: `${c.title} Case Study: ${c.category} | Prince Gupta`.replace(" | Prince Gupta", c.title.length > 16 ? "" : " | Prince Gupta"), description: `${c.summary} Built with ${c.stack.slice(0, 3).join(", ")}.`.slice(0, 160), path: `/work/${c.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,7 +33,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <>
       <JsonLd data={caseStudySchema(c)} />
       <PageHero
-        h1={`${c.title} — ${c.kind} case study`}
+        h1={`${c.title}: ${c.kind} case study`}
         title={c.title}
         lead={c.summary}
         crumbs={[{ name: "Home", href: "/" }, { name: "Work", href: "/work" }, { name: c.title }]}

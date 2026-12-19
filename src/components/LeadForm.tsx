@@ -90,7 +90,7 @@ export default function LeadForm({ services }: { services: { slug: string; title
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" checked={bot} onChange={(e) => setBot(e.target.checked)} />
 
       <fieldset className="space-y-3">
-        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">01 — About you</legend>
+        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">01 · About you</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           <Input name="name" labelText="Your name" required value={lead.name} onChange={set("name")} autoComplete="name" />
           <Input name="email" labelText="Email" type="email" required value={lead.email} onChange={set("email")} autoComplete="email" />
@@ -102,17 +102,17 @@ export default function LeadForm({ services }: { services: { slug: string; title
       </fieldset>
 
       <fieldset className="mt-10">
-        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">02 — What do you need?</legend>
+        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">02 · What do you need?</legend>
         <Chips name="Service" options={serviceOptions} value={lead.service || ""} onChange={set("service")} />
       </fieldset>
 
       <fieldset className="mt-10">
-        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">03 — Budget</legend>
+        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">03 · Budget</legend>
         <Chips name="Budget" options={budgets} value={lead.budget || ""} onChange={set("budget")} />
       </fieldset>
 
       <fieldset className="mt-10">
-        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">04 — Project details</legend>
+        <legend className="mb-4 font-mono text-[11px] uppercase tracking-wider text-ember">04 · Project details</legend>
         <div className="relative">
           <textarea id="message" name="message" required rows={5} placeholder="Tell me about your project" value={lead.message} onChange={(e) => set("message")(e.target.value)} className={`${field} resize-none`} />
           <label htmlFor="message" className={label}>Tell me about your project *</label>
@@ -140,7 +140,7 @@ export default function LeadForm({ services }: { services: { slug: string; title
           <div className="fade-up mt-6 rounded-2xl border border-ember/40 bg-ember/[0.07] p-5"
             role="alert"
           >
-            <p className="font-medium">{status === "error" ? "Couldn't send right now." : "Almost done — pick how to send it:"}</p>
+            <p className="font-medium">{status === "error" ? "Couldn't send right now." : "Almost done. Pick how to send it:"}</p>
             <p className="mt-1 text-sm text-mute">Your message is ready; choose WhatsApp or your email app.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={waLink(leadToText(lead))} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-[#062b14]">

@@ -42,10 +42,10 @@ export default function ServicesPage() {
         }}
       />
       <PageHero
-        h1="Web Development Services — Websites, Stores, SEO & More"
+        h1="Web Development Services: Websites, Stores, SEO & More"
         title="Services that grow"
         accent="your business online"
-        lead="Whether you need a new website, an online store, faster pages, more Google traffic or a developer on call every month — here's everything I can do for you."
+        lead="Whether you need a new website, an online store, faster pages, more Google traffic or a developer on call every month, here's everything I can do for you."
         crumbs={[{ name: "Home", href: "/" }, { name: "Services" }]}
       >
         <Btn href="/contact" cursor="Quote">Get a free quote <span className="transition-transform duration-500 group-hover:rotate-45">↗</span></Btn>

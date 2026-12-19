@@ -33,7 +33,7 @@ export function businessNode() {
   return {
     "@type": "ProfessionalService",
     "@id": businessId,
-    name: `${site.name} — Freelance Web Developer`,
+    name: `${site.name}, Freelance Web Developer`,
     alternateName: site.brand,
     url: site.url,
     email: site.email,
@@ -59,7 +59,7 @@ export function homeSchema() {
     "@graph": [
       personNode(),
       businessNode(),
-      { "@type": "WebSite", "@id": websiteId, url: site.url, name: `${site.name} — ${site.brand}`, inLanguage: "en-IN", publisher: { "@id": personId } },
+      { "@type": "WebSite", "@id": websiteId, url: site.url, name: `${site.name} | ${site.brand}`, inLanguage: "en-IN", publisher: { "@id": personId } },
       faqNode(homeFaqs, "/"),
     ],
   };
@@ -96,7 +96,7 @@ export function serviceSchema(s: Service) {
         areaServed: "Worldwide",
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: `${s.title} — what's included`,
+          name: `${s.title}: what's included`,
           itemListElement: s.deliverables.map((d) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: d } })),
         },
       },
@@ -116,7 +116,7 @@ export function caseStudySchema(c: CaseStudy) {
         "@type": "CreativeWork",
         "@id": `${site.url}${path}#work`,
         name: c.title,
-        headline: `${c.title} — ${c.kind}`,
+        headline: `${c.title}: ${c.kind}`,
         description: c.summary,
         url: `${site.url}${path}`,
         creator: { "@id": personId },
