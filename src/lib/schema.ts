@@ -38,6 +38,7 @@ export function businessNode() {
     url: site.url,
     email: site.email,
     image: `${site.url}/opengraph-image`,
+    logo: `${site.url}/logo-512.png`,
     founder: { "@id": personId },
     address,
     areaServed: "Worldwide",
