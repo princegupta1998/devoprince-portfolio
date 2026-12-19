@@ -2,17 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-/** true once the preloader has finished (or was skipped) */
+/** Kept for compatibility: content is visible from first paint now (no preloader). */
 export function useLoaded() {
-  const [loaded, setLoaded] = useState(false);
-  useEffect(() => {
-    if (document.documentElement.dataset.loaded === "1") { setLoaded(true); return; }
-    const on = () => setLoaded(true);
-    window.addEventListener("dp:loaded", on);
-    const t = setTimeout(on, 2600); // safety net
-    return () => { window.removeEventListener("dp:loaded", on); clearTimeout(t); };
-  }, []);
-  return loaded;
+  return true;
 }
 
 export function useIsTouch() {

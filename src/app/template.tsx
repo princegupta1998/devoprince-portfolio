@@ -1,23 +1,30 @@
 "use client";
 
-import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 
-/** Re-mounts on every navigation: content rises in while a thin ember wipe passes over. */
+declare global {
+  interface Window { __dpNavigated?: boolean }
+}
+
+/**
+ * Re-mounts on client-side navigation. The first page load renders exactly like the
+ * server HTML (no overlay → fast LCP, no hydration mismatch); later navigations get a
+ * CSS wipe + content rise.
+ *
+ * The "has navigated" flag is only set after commit (useEffect), never during render,
+ * so React can safely retry hydration on slow connections.
+ */
 export default function Template({ children }: { children: React.ReactNode }) {
+  const [animate] = useState(() => typeof window !== "undefined" && window.__dpNavigated === true);
+  useEffect(() => { window.__dpNavigated = true; }, []);
+
+  if (!animate) return <>{children}</>;
   return (
     <>
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 z-[85] origin-top bg-ink-2"
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0 }}
-        transition={{ duration: 0.8, ease: [0.85, 0, 0.15, 1] }}
-      >
+      <div aria-hidden className="page-curtain pointer-events-none fixed inset-0 z-[85] origin-top bg-ink-2">
         <div className="absolute inset-x-0 bottom-0 h-1 bg-ember" />
-      </motion.div>
-      <motion.div className="tpl" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}>
-        {children}
-      </motion.div>
+      </div>
+      <div className="page-enter">{children}</div>
     </>
   );
 }

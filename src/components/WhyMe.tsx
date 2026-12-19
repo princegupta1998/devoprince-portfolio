@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "motion/react";
 import { whyMe, comparison } from "@/lib/site";
 import { FadeUp } from "./Reveal";
 
@@ -25,18 +22,16 @@ export default function WhyMe() {
             <span className="p-4 text-mute">Typical agency</span>
           </div>
           {comparison.rows.map((r, i) => (
-            <motion.div
+            <FadeUp
               key={r.label}
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 + i * 0.08, duration: 0.7 }}
+              y={16}
+              delay={0.1 + i * 0.08}
               className="grid grid-cols-[1.1fr_1fr_1fr] border-b border-line text-sm last:border-b-0"
             >
               <span className="p-4 text-mute">{r.label}</span>
               <span className="flex gap-2 bg-ember/[0.07] p-4 text-bone"><span className="text-[#3ddc97]">✓</span>{r.me}</span>
               <span className="p-4 text-bone/50">{r.agency}</span>
-            </motion.div>
+            </FadeUp>
           ))}
         </div>
       </FadeUp>

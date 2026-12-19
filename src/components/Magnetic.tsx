@@ -1,29 +1,23 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useMotionValue, useSpring } from "motion/react";
 
+/** Element gently follows the mouse (desktop only). Vanilla — no animation library. */
 export default function Magnetic({ children, strength = 0.35, className = "" }: { children: React.ReactNode; strength?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 180, damping: 14, mass: 0.3 });
-  const sy = useSpring(y, { stiffness: 180, damping: 14, mass: 0.3 });
-
   return (
-    <motion.div
+    <div
       ref={ref}
-      className={`inline-block ${className}`}
-      style={{ x: sx, y: sy }}
+      className={`inline-block transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${className}`}
       onPointerMove={(e) => {
-        if (e.pointerType !== "mouse" || !ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        x.set((e.clientX - (r.left + r.width / 2)) * strength);
-        y.set((e.clientY - (r.top + r.height / 2)) * strength);
+        const el = ref.current;
+        if (e.pointerType !== "mouse" || !el) return;
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate3d(${(e.clientX - (r.left + r.width / 2)) * strength}px, ${(e.clientY - (r.top + r.height / 2)) * strength}px, 0)`;
       }}
-      onPointerLeave={() => { x.set(0); y.set(0); }}
+      onPointerLeave={() => { if (ref.current) ref.current.style.transform = ""; }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

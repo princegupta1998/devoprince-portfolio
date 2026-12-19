@@ -25,7 +25,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = serviceBySlug((await params).slug);
   if (!s) return {};
-  return pageMeta({ title: s.seoTitle, description: s.metaDescription, path: `/services/${s.slug}` });
+  return pageMeta({ title: s.seoTitle, description: s.metaDescription, path: `/services/${s.slug}`, keywords: s.keywords });
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -40,7 +40,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <>
       <JsonLd data={serviceSchema(s)} />
       <PageHero
-        eyebrow={`Service ${String(idx + 1).padStart(2, "0")} — ${s.title}`}
+        h1={s.h1}
         title={s.headline}
         lead={s.intro}
         crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: s.title }]}
@@ -118,7 +118,26 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {s.slug === "speed-optimisation" && <SpeedSection index="★" />}
+      {/* about this service — keyword-rich body copy */}
+      <section aria-labelledby="about-svc-title" className="py-16 md:py-24">
+        <div className="container-x grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
+          <SectionLabel index="★" label="About this service" />
+          <div>
+            <h2 id="about-svc-title" className="text-3xl font-semibold tracking-[-0.04em] md:text-5xl">
+              {s.title} <span className="serif-i font-normal text-ember">by a freelance developer</span>
+            </h2>
+            <div className="mt-8 space-y-6">
+              {s.about.map((para, k) => (
+                <FadeUp key={k} delay={k * 0.05}>
+                  <p className="text-lg leading-relaxed text-bone/75 md:text-xl">{para}</p>
+                </FadeUp>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {s.slug === "website-speed-optimization" && <SpeedSection index="★" />}
 
       <CtaBand title={`Ready to start your ${s.title} project?`} service={s.slug} />
 

@@ -1,5 +1,3 @@
-"use client";
-
 import { testimonials } from "@/lib/site";
 import { FadeUp, SectionLabel } from "./Reveal";
 

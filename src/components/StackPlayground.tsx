@@ -1,13 +1,16 @@
 "use client";
 
 import { useRef } from "react";
-import { motion } from "motion/react";
+import { m, LazyMotion } from "motion/react";
+
+const loadDrag = () => import("./motionFeatures").then((r) => r.default);
 
 const chips = ["Next.js", "Shopify", "React", "WordPress", "TypeScript", "WooCommerce", "Supabase", "Tailwind", "Elementor", "Cloudflare", "Figma", "Vercel"];
 
 export default function StackPlayground() {
   const box = useRef<HTMLDivElement>(null);
   return (
+    <LazyMotion features={loadDrag} strict>
     <div ref={box} className="relative h-[440px] overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 md:h-[520px]" aria-label="Interactive playground: drag the technology chips">
       <div className="grid-bg absolute inset-0 opacity-70" aria-hidden />
       <div className="absolute left-5 top-5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-mute">
@@ -19,7 +22,7 @@ export default function StackPlayground() {
         const row = Math.floor(i / 3);
         const tone = i % 4 === 0 ? "border-transparent bg-ember text-ink" : i % 4 === 2 ? "border-transparent bg-bone text-ink" : "border-line bg-ink-3 text-bone";
         return (
-          <motion.button
+          <m.button
             key={t}
             type="button"
             drag
@@ -37,9 +40,10 @@ export default function StackPlayground() {
             data-cursor="Drag"
           >
             {t}
-          </motion.button>
+          </m.button>
         );
       })}
     </div>
+    </LazyMotion>
   );
 }

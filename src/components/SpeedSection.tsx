@@ -1,7 +1,4 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "motion/react";
+import Gauge from "./Gauge";
 import Link from "next/link";
 import { RevealText, SectionLabel, FadeUp } from "./Reveal";
 
@@ -19,50 +16,6 @@ const checklist = [
   "Plugin / app bloat removed",
   "Fonts self-hosted & preloaded",
 ];
-
-function Gauge() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15%" });
-  const [n, setN] = useState(0);
-  const target = 95;
-  useEffect(() => {
-    if (!inView) return;
-    const s = performance.now();
-    let raf = 0;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - s) / 1800);
-      setN(Math.round((1 - Math.pow(1 - p, 3)) * target));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView]);
-  const r = 88;
-  const c = 2 * Math.PI * r;
-  const color = n >= 90 ? "#3ddc97" : n >= 50 ? "#ffc24b" : "#ff5a5a";
-  return (
-    <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[340px]">
-      <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90">
-        <circle cx="100" cy="100" r={r} fill="none" stroke="rgba(236,232,225,0.08)" strokeWidth="10" />
-        <circle cx="100" cy="100" r={r} fill="none" stroke={color} strokeWidth="10" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c - (c * n) / 100} style={{ transition: "stroke .3s" }} />
-      </svg>
-      <div className="absolute inset-0 grid place-items-center text-center">
-        <div>
-          <div className="text-7xl font-semibold tabular-nums tracking-[-0.06em] md:text-8xl" style={{ color }}>{n}</div>
-          <div className="mt-1 font-mono text-[11px] uppercase tracking-wider text-mute">Performance target</div>
-        </div>
-      </div>
-      <motion.div
-        className="absolute -right-2 top-6 rounded-full bg-[#3ddc97] px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ink md:-right-6"
-        initial={{ scale: 0, rotate: -20 }}
-        animate={inView ? { scale: 1, rotate: 6 } : undefined}
-        transition={{ delay: 1.6, type: "spring", stiffness: 300, damping: 14 }}
-      >
-        Core Web Vitals ✓
-      </motion.div>
-    </div>
-  );
-}
 
 export default function SpeedSection({ index = "03" }: { index?: string }) {
   return (
@@ -88,7 +41,7 @@ export default function SpeedSection({ index = "03" }: { index?: string }) {
               ))}
             </ul>
             <FadeUp className="mt-10">
-              <Link href="/services/speed-optimisation" className="group inline-flex items-center gap-3 text-sm font-medium">
+              <Link href="/services/website-speed-optimization" className="group inline-flex items-center gap-3 text-sm font-medium">
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-[#3ddc97] text-ink transition-transform duration-500 group-hover:rotate-45">↗</span>
                 Speed up my existing website
               </Link>

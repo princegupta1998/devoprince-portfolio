@@ -1,5 +1,3 @@
-"use client";
-
 import { engagement } from "@/lib/site";
 import { FadeUp } from "./Reveal";
 import Btn from "./Btn";

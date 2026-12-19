@@ -2,10 +2,10 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { site } from "@/lib/site";
+import { site, serviceLinks } from "@/lib/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
-import Preloader from "@/components/Preloader";
+import Revealer from "@/components/Revealer";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
@@ -53,6 +53,7 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
   },
+  ...(process.env.NEXT_PUBLIC_GSC_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION } } : {}),
   robots: {
     index: true,
     follow: true,
@@ -68,14 +69,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{if(sessionStorage.getItem("dp-loaded")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.loaded="1"}catch(e){}`,
-          }}
-        />
-        <noscript>
-          <style>{`.preloader{display:none!important}.tpl{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
+        {/* enables reveal styles only when JS runs; content stays visible without JS */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body className="bg-ink text-bone">
         <a
@@ -84,13 +79,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <Preloader />
-        <SmoothScroll />
-        <Cursor />
-        <Nav />
-        <main id="main">{children}</main>
-        <Footer />
-        <WhatsAppFloat />
+          <SmoothScroll />
+          <Revealer />
+          <Cursor />
+          <Nav services={serviceLinks} />
+          <main id="main">{children}</main>
+          <Footer />
+          <WhatsAppFloat />
         <div className="grain" aria-hidden />
         <Analytics />
       </body>

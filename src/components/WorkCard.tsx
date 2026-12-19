@@ -1,8 +1,6 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { categoryColor, type WorkCategory } from "@/lib/site";
+import { categoryColor, type WorkCategory } from "@/lib/brand";
 
 export type WorkItem = {
   key: string;
@@ -27,7 +25,7 @@ function GeneratedArt({ item }: { item: WorkItem }) {
           <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
           <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
           <span className="h-1.5 w-1.5 rounded-full bg-white/20" />
-          <span className="ml-2 truncate font-mono text-[9px] text-bone/40">{item.domain}</span>
+          <span className="ml-2 truncate font-mono text-[9px] text-bone/70">{item.domain}</span>
         </div>
         <div className="p-5">
           <div className="flex items-center justify-between">

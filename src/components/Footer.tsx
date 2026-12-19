@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
+import BackToTop from "./BackToTop";
 import { site, services, nav } from "@/lib/site";
 import { waLink } from "@/lib/lead";
 import { RevealText, FadeUp } from "./Reveal";
@@ -12,7 +10,7 @@ import { WhatsAppIcon } from "./Icon";
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden rounded-t-[2rem] border-t border-line bg-ink-2 pt-24 md:rounded-t-[3rem] md:pt-32">
-      <div aria-hidden className="pointer-events-none absolute -bottom-1/3 left-1/2 h-[80vmax] w-[80vmax] -translate-x-1/2 animate-blob rounded-full bg-[radial-gradient(circle,rgba(255,107,44,0.16),transparent_55%)] blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-1/3 left-1/2 h-[80vmax] w-[80vmax] -translate-x-1/2 md:animate-blob rounded-full bg-[radial-gradient(circle,rgba(255,107,44,0.16),transparent_55%)]" />
       <div className="container-x relative">
         <div className="flex items-center gap-3">
           <span className="h-2 w-2 animate-pulse-dot rounded-full bg-[#3ddc97]" />
@@ -74,24 +72,16 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="relative mt-16 select-none overflow-hidden" aria-hidden>
-          <motion.p
-            initial={{ y: "60%" }}
-            whileInView={{ y: "0%" }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            className="text-center text-[17.5vw] font-semibold leading-[0.78] tracking-[-0.07em] text-bone/[0.06] 2xl:text-[16rem]"
-          >
+        <svg aria-hidden data-reveal="up" viewBox="0 0 1000 190" className="mt-16 block w-full select-none">
+          <text x="500" y="160" textAnchor="middle" fontSize="218" fontWeight="600" letterSpacing="-14" fill="rgba(236,232,225,0.06)" style={{ fontFamily: "var(--font-geist-sans)" }}>
             devoprince
-          </motion.p>
-        </div>
+          </text>
+        </svg>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-6 font-mono text-[11px] uppercase tracking-wider text-mute sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name} · Freelance Web Developer</p>
           <p>Built with Next.js — and it&apos;s fast</p>
-          <button onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }))} className="group inline-flex items-center gap-2 uppercase hover:text-bone">
-            Back to top <span className="transition-transform duration-500 group-hover:-translate-y-1">↑</span>
-          </button>
+          <BackToTop />
         </div>
       </div>
     </footer>

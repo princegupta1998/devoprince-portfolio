@@ -1,7 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
+import { FadeUp } from "./Reveal";
 import { services } from "@/lib/site";
 import { ServiceIcon } from "./Icon";
 
@@ -12,12 +10,10 @@ export default function ServiceGrid({ light = false, exclude }: { light?: boolea
   return (
     <ul className={`grid overflow-hidden rounded-[1.75rem] border sm:grid-cols-2 lg:grid-cols-3 ${line}`}>
       {list.map((s, i) => (
-        <motion.li
+        <FadeUp
+          as="li"
           key={s.slug}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-5%" }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: (i % 3) * 0.08 }}
+          delay={(i % 3) * 0.08}
           className={`border-b sm:[&:nth-child(odd)]:border-r lg:[&:nth-child(odd)]:border-r-0 lg:[&:not(:nth-child(3n))]:border-r ${line}`}
         >
           <Link
@@ -43,7 +39,7 @@ export default function ServiceGrid({ light = false, exclude }: { light?: boolea
               </div>
             </div>
           </Link>
-        </motion.li>
+        </FadeUp>
       ))}
     </ul>
   );

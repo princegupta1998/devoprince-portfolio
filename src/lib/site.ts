@@ -1,74 +1,14 @@
+import type { ServiceIconKey, WorkCategory } from "./brand";
+export * from "./brand";
+
 /**
  * ─────────────────────────────────────────────────────────────
  *  SINGLE SOURCE OF TRUTH — edit text here, every page updates.
  * ─────────────────────────────────────────────────────────────
  */
 
-export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://devoprince.com").replace(/\/$/, ""),
-  name: "Prince Gupta",
-  brand: "Devoprince",
-  role: "Freelance Web Developer",
-  title: "Prince Gupta — Freelance Web Developer in India | Websites, Shopify, WordPress & SEO",
-  description:
-    "Hire Prince Gupta, a freelance web developer from India with 5+ years' experience. Super-fast websites, Shopify & WooCommerce stores, web apps, SEO and maintenance for clients worldwide.",
-  keywords: [
-    "freelance web developer India",
-    "hire freelance web developer",
-    "Shopify developer India",
-    "WordPress developer India",
-    "WooCommerce developer",
-    "e-commerce website developer",
-    "Next.js developer",
-    "React developer freelance",
-    "website speed optimisation",
-    "SEO freelancer India",
-    "website maintenance services",
-    "Prince Gupta",
-    "Devoprince",
-  ],
-  years: 5,
-  location: { city: "Hardoi", region: "Uttar Pradesh", country: "India", countryCode: "IN" },
-  email: "contact@devoprince.com",
-
-  /**
-   * WhatsApp: put your number in international format WITHOUT + or spaces,
-   * e.g. "919876543210". With a number, every WhatsApp button opens a chat
-   * with a pre-filled message. Left empty, buttons use the short link below.
-   */
-  whatsappNumber: (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "") as string,
-  whatsappFallback: "https://wa.link/un9t2p",
-
-  /** Set to "/prince-gupta-resume.pdf" (file in /public) to show a Résumé link on About. */
-  resume: "" as string,
-
-  availability: "Available for new projects",
-  responseTime: "Replies within 24 hours",
-
-  socials: [
-    { label: "GitHub", href: "https://github.com/princegupta1998" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/prince-gupta-devoprince" },
-    { label: "Instagram", href: "https://www.instagram.com/officialdevoprince" },
-  ],
-};
-
-export const nav = [
-  { label: "Services", href: "/services" },
-  { label: "Work", href: "/work" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
-
-export const stats = [
-  { value: 5, suffix: "+", label: "Years of hands-on development" },
-  { value: 100, suffix: "+", label: "Websites & stores shipped" },
-  { value: 5, suffix: "", label: "Countries served" },
-  { value: 24, suffix: "h", label: "Typical reply time" },
-];
-
 /* ───────────────────────────── SERVICES ───────────────────────────── */
 
-export type ServiceIconKey = "web" | "cart" | "bag" | "app" | "bolt" | "seo" | "shield" | "store" | "spark";
 
 export type Service = {
   slug: string;
@@ -77,6 +17,9 @@ export type Service = {
   short: string;
   seoTitle: string;
   metaDescription: string;
+  h1: string;
+  keywords: string[];
+  about: string[];
   headline: string;
   intro: string;
   outcomes: { title: string; body: string }[];
@@ -94,9 +37,15 @@ export const services: Service[] = [
     icon: "web",
     title: "Website Development",
     short: "Business websites, landing pages and portfolios — designed, built and launched to win you customers.",
-    seoTitle: "Freelance Website Developer — Custom & WordPress Websites",
+    seoTitle: "Freelance Website Developer in India | Prince Gupta",
     metaDescription:
-      "Custom and WordPress website development by a freelance developer with 5+ years' experience. Responsive, SEO-ready, super-fast business websites and landing pages.",
+      "Get a fast, SEO-ready business website from a freelance web developer in India. Custom Next.js or WordPress builds, responsive design and a free quote.",
+    h1: "Website Development Services — Custom & WordPress Websites",
+    keywords: ["website development services", "freelance website developer India", "business website design", "WordPress website developer", "custom website development", "landing page developer"],
+    about: [
+      "A business website is often the first impression a customer gets, so it has to load fast, look trustworthy on a phone and make the next step obvious. As a freelance website developer in India, I design and build business websites, landing pages and portfolios that do exactly that — on WordPress with Elementor Pro when you want to edit everything yourself, or as a custom Next.js site when speed and flexibility matter most.",
+      "Every website includes responsive design, on-page SEO, schema markup, Google Analytics and Search Console setup, and speed optimization before launch. You get a site that ranks, converts visitors into enquiries and stays easy to manage — without paying agency overheads.",
+    ],
     headline: "A website that works as hard as you do",
     intro:
       "From a one-page landing page to a full business website, I handle everything — UI design or Figma-to-code, development, SEO setup and launch. You get a fast, mobile-first site that's easy to update and built to turn visitors into enquiries.",
@@ -111,7 +60,7 @@ export const services: Service[] = [
       "WordPress (Elementor Pro) or custom Next.js build",
       "Contact forms, WhatsApp chat and lead capture",
       "On-page SEO, schema markup and XML sitemap",
-      "Speed optimisation, caching and image compression",
+      "Speed optimization, caching and image compression",
       "Google Analytics & Search Console setup",
       "Walkthrough video so you can update content",
     ],
@@ -139,9 +88,15 @@ export const services: Service[] = [
     icon: "cart",
     title: "E-commerce Website",
     short: "WooCommerce and custom online stores with payments, shipping and product pages that sell.",
-    seoTitle: "E-commerce Website Developer — WooCommerce & Custom Online Stores",
+    seoTitle: "E-commerce Website Development | WooCommerce Expert",
     metaDescription:
-      "Get a fast, secure e-commerce website built on WooCommerce or custom stack. Payment gateways, shipping, product catalogue and SEO by an experienced freelance developer.",
+      "Launch a fast, secure WooCommerce store with Razorpay, Stripe or COD payments, shipping and GST, and product pages built to convert. Get a free quote.",
+    h1: "E-commerce Website Development — WooCommerce & Custom Online Stores",
+    keywords: ["ecommerce website development", "WooCommerce developer India", "online store development", "ecommerce website developer", "WooCommerce website design", "Razorpay integration"],
+    about: [
+      "An e-commerce website has one job: make buying easy. I build WooCommerce and custom online stores with a clean product catalogue, trusted payment gateways like Razorpay, Stripe, PayPal and Cash on Delivery, accurate shipping and GST rules, and product pages designed around how your customers shop on mobile.",
+      "With WooCommerce you own your store outright — no monthly platform fees and full control over your data. Every store is speed-optimized, tracked with GA4 and Meta Pixel, and handed over with training so you can manage products, orders and offers yourself.",
+    ],
     headline: "An online store that's easy to buy from",
     intro:
       "I build e-commerce websites on WooCommerce (or a custom stack) with everything a store needs on day one — product catalogue, secure payments, shipping rules, order emails and fast product pages that keep shoppers moving to checkout.",
@@ -157,7 +112,7 @@ export const services: Service[] = [
       "Shipping zones, taxes/GST and order notifications",
       "Coupons, offers and abandoned-cart setup",
       "Meta Pixel, GA4 e-commerce tracking",
-      "Speed optimisation for product & category pages",
+      "Speed optimization for product & category pages",
       "Training on orders, products and inventory",
     ],
     idealFor: ["D2C brands", "Handicraft & fashion sellers", "Supplement & wellness stores", "Businesses moving offline sales online"],
@@ -184,9 +139,15 @@ export const services: Service[] = [
     icon: "bag",
     title: "Shopify Store",
     short: "Shopify setup, theme customisation and custom sections that make your brand stand out.",
-    seoTitle: "Shopify Developer for Hire — Store Setup & Theme Customisation",
+    seoTitle: "Shopify Developer for Hire in India | Store Setup",
     metaDescription:
-      "Freelance Shopify developer for store setup, theme customisation, custom Liquid sections, app setup and speed optimisation. Launch a Shopify store that converts.",
+      "Hire a freelance Shopify developer for store setup, theme customization, custom Liquid sections, apps and speed optimization. Launch a store that sells.",
+    h1: "Shopify Store Development — Freelance Shopify Developer",
+    keywords: ["Shopify developer India", "hire Shopify developer", "Shopify store setup", "Shopify theme customization", "Shopify expert", "custom Shopify sections"],
+    about: [
+      "Shopify is the fastest way to start selling online, but most stores look like the theme they started from. As a freelance Shopify developer I customise Online Store 2.0 themes, build custom Liquid sections and metafields, and set up payments, shipping, taxes and apps — so your store looks like your brand and feels premium.",
+      "I've built and redesigned Shopify stores for fashion, handloom, jewellery and wellness brands. Every store is tuned for speed, with heavy apps replaced by lightweight code where possible, because a faster store converts more visitors into customers.",
+    ],
     headline: "A Shopify store that looks like your brand, not a template",
     intro:
       "Whether you're launching your first Shopify store or upgrading an existing one, I customise themes, build custom Liquid sections, set up apps, payments and shipping, and tune performance — so your store feels premium and loads fast.",
@@ -201,8 +162,8 @@ export const services: Service[] = [
       "Custom Liquid sections and metafields",
       "Payments, shipping, taxes and domain setup",
       "App selection and setup without the bloat",
-      "Product page, cart and upsell optimisation",
-      "Speed optimisation and app clean-up",
+      "Product page, cart and upsell optimization",
+      "Speed optimization and app clean-up",
       "Store handover and training",
     ],
     idealFor: ["New D2C brands", "Fashion & lifestyle labels", "Jewellery & gift stores", "Brands outgrowing a basic theme"],
@@ -229,9 +190,15 @@ export const services: Service[] = [
     icon: "app",
     title: "Web Apps & Dashboards",
     short: "SaaS products, admin panels and internal tools built with React, Next.js and Supabase.",
-    seoTitle: "Web App & SaaS Development — React, Next.js & Supabase Developer",
+    seoTitle: "Next.js & React Web App Developer | SaaS & Dashboards",
     metaDescription:
-      "Custom web apps, SaaS products, dashboards and internal tools built with React, Next.js, TypeScript and Supabase. Auth, roles, real-time data and Vercel deployment.",
+      "Custom web apps, SaaS MVPs, admin dashboards and internal tools built with React, Next.js, TypeScript and Supabase — secure auth, roles and fast deploys.",
+    h1: "Web App, SaaS & Dashboard Development with React & Next.js",
+    keywords: ["Next.js developer India", "React developer for hire", "SaaS MVP development", "custom dashboard development", "web application development", "Supabase developer"],
+    about: [
+      "When spreadsheets and off-the-shelf tools stop working, a custom web application can run your process exactly the way your team works. I build SaaS MVPs, admin panels, client portals and internal dashboards with React, Next.js and TypeScript on the frontend and Supabase with PostgreSQL for authentication, data and row-level security.",
+      "Apps are deployed on Vercel straight from GitHub, so every change ships safely and quickly. You own the code, the database and the accounts from day one, and I can keep improving the product with you on a monthly plan.",
+    ],
     headline: "Custom software for the way your business actually works",
     intro:
       "When off-the-shelf tools don't fit, I build web applications from scratch — SaaS MVPs, admin dashboards, client portals and internal tools with secure authentication, role-based access and clean, fast interfaces.",
@@ -270,13 +237,19 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "speed-optimisation",
+    slug: "website-speed-optimization",
     icon: "bolt",
-    title: "Speed Optimisation",
+    title: "Speed Optimization",
     short: "Make slow websites super-fast — better Core Web Vitals, PageSpeed scores and conversions.",
-    seoTitle: "Website Speed Optimisation — Core Web Vitals & PageSpeed Fixes",
+    seoTitle: "Website Speed Optimization Service | Core Web Vitals",
     metaDescription:
-      "Slow website? Get expert speed optimisation for WordPress, WooCommerce and Shopify. Improve Core Web Vitals, PageSpeed scores, load time and conversions.",
+      "Slow website? Get expert speed optimization for WordPress, WooCommerce and Shopify. Fix Core Web Vitals, boost PageSpeed scores and lift conversions.",
+    h1: "Website Speed Optimization — Core Web Vitals & PageSpeed Fixes",
+    keywords: ["website speed optimization", "Core Web Vitals optimization", "PageSpeed Insights optimization", "WordPress speed optimization", "Shopify speed optimization", "improve website loading speed"],
+    about: [
+      "Website speed directly affects how many visitors stay, buy and enquire — and Core Web Vitals are part of how Google ranks pages. I've optimized load times across a portfolio of 100+ production websites, so I know where the real bottlenecks hide: oversized images, render-blocking scripts, page-builder bloat, too many plugins or apps, and weak caching.",
+      "Speed optimization starts with a full audit of LCP, INP and CLS, followed by fixes at every layer — images, code, caching with LiteSpeed, WP Rocket or Nginx, and a Cloudflare CDN. You get a before-and-after PageSpeed report showing exactly what changed.",
+    ],
     headline: "Every second of loading costs you customers",
     intro:
       "Slow sites lose visitors before they ever see your offer, and Google notices too. I diagnose exactly what's slowing your site — heavy images, render-blocking scripts, bloated plugins or apps, weak caching — and fix it, with a before-and-after report.",
@@ -305,23 +278,29 @@ export const services: Service[] = [
         a: "No honest developer can guarantee a perfect score — it depends on your hosting, theme and third-party scripts. I target green Core Web Vitals and a 90+ mobile score, and you'll see real before-and-after numbers.",
       },
       {
-        q: "Will speed optimisation break my website?",
+        q: "Will speed optimization break my website?",
         a: "I work on a staging copy or with full backups first, test every page after changes, and only then apply them to the live site.",
       },
       {
         q: "Do you optimise Shopify stores too?",
-        a: "Yes. For Shopify the biggest wins usually come from app clean-up, image optimisation and theme code improvements.",
+        a: "Yes. For Shopify the biggest wins usually come from app clean-up, image optimization and theme code improvements.",
       },
     ],
   },
   {
-    slug: "seo",
+    slug: "seo-services",
     icon: "seo",
     title: "SEO",
     short: "Technical, on-page and local SEO that helps the right customers find you on Google.",
-    seoTitle: "SEO Services by a Freelance Developer — Technical, On-page & Local SEO",
+    seoTitle: "SEO Services by a Freelance SEO Expert in India",
     metaDescription:
-      "Freelance SEO services: technical SEO audits, on-page optimisation, schema, local SEO and Google Search Console fixes. Grow organic traffic with a developer who understands your site.",
+      "Freelance SEO services in India: technical SEO audits, on-page optimization, schema markup, local SEO and Search Console fixes that grow organic traffic.",
+    h1: "SEO Services — Technical, On-Page & Local SEO",
+    keywords: ["SEO services India", "freelance SEO expert", "technical SEO audit", "on-page SEO services", "local SEO services", "SEO for small business"],
+    about: [
+      "Good SEO starts with a website Google can crawl, understand and trust. Because I'm a developer, I fix technical SEO at the code level — indexing errors, site structure, redirects, Core Web Vitals and structured data — instead of just changing plugin settings.",
+      "On top of that foundation I handle keyword research, on-page optimization of titles, headings and content, schema markup for your business, products and FAQs, and local SEO with Google Business Profile. Monthly plans include a clear report on rankings, traffic and the work completed.",
+    ],
     headline: "Get found by people already searching for you",
     intro:
       "Most SEO problems are technical — slow pages, indexing errors, missing schema, poor structure. As a developer, I fix the foundation properly, then optimise your pages and local presence so Google understands exactly what you offer and who you serve.",
@@ -333,7 +312,7 @@ export const services: Service[] = [
     deliverables: [
       "Technical SEO audit and fixes",
       "Keyword research and page mapping",
-      "On-page optimisation — titles, meta, headings, links",
+      "On-page optimization — titles, meta, headings, links",
       "Schema markup — business, product, FAQ, article",
       "Google Search Console & GA4 setup",
       "Local SEO and Google Business Profile",
@@ -351,7 +330,7 @@ export const services: Service[] = [
       },
       {
         q: "Do you offer one-time SEO or monthly plans?",
-        a: "Both. A one-time technical SEO setup suits new sites; a monthly plan suits businesses that want steady growth and ongoing optimisation.",
+        a: "Both. A one-time technical SEO setup suits new sites; a monthly plan suits businesses that want steady growth and ongoing optimization.",
       },
       {
         q: "Can you do SEO on a site you didn't build?",
@@ -364,9 +343,15 @@ export const services: Service[] = [
     icon: "shield",
     title: "Website Maintenance",
     short: "Updates, backups, security, fixes and hosting — so your website never becomes a worry.",
-    seoTitle: "Website Maintenance Services — Updates, Backups, Security & Support",
+    seoTitle: "Website Maintenance Services | WordPress Care Plans",
     metaDescription:
-      "Monthly website maintenance for WordPress and custom sites: updates, backups, uptime and security monitoring, bug fixes, content changes and hosting management.",
+      "Monthly website maintenance for WordPress and WooCommerce: updates, backups, security and uptime monitoring, bug fixes, content edits and hosting care.",
+    h1: "Website Maintenance Services — Updates, Backups & Security",
+    keywords: ["website maintenance services", "WordPress maintenance India", "website support plan", "WordPress security", "website backup service", "website care plan"],
+    about: [
+      "A website needs regular care to stay fast, secure and working. My monthly maintenance plans cover WordPress core, theme and plugin updates, scheduled backups, uptime and security monitoring, malware scans and the small fixes and content changes every business needs.",
+      "I currently look after a portfolio of 100+ production websites, so maintenance is a process, not an afterthought. Hosting, domain and SSL management are available too, and you get a short monthly report so you always know your site is in good shape.",
+    ],
     headline: "Your website, looked after every month",
     intro:
       "Websites break quietly — an outdated plugin, an expired SSL, a hacked page you hear about from a customer. With a monthly care plan, I keep your site updated, backed up, secure and fast, and handle your change requests so you can focus on the business.",
@@ -405,13 +390,19 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "store-management",
+    slug: "shopify-woocommerce-store-management",
     icon: "store",
     title: "Store Management",
     short: "Ongoing Shopify & WooCommerce management — products, campaigns, apps and fixes, handled monthly.",
     seoTitle: "Shopify & WooCommerce Store Management Services",
     metaDescription:
-      "Monthly Shopify and WooCommerce store management: product uploads, collections, banners, sale campaigns, app management, order checks and store fixes.",
+      "Monthly Shopify and WooCommerce store management: product uploads, collections, sale banners, discount setup, app fixes and store health checks.",
+    h1: "Shopify & WooCommerce Store Management — Monthly Plans",
+    keywords: ["Shopify store management", "WooCommerce store management", "ecommerce store management services", "Shopify virtual assistant", "product upload services", "Shopify maintenance"],
+    about: [
+      "Running an online store means a constant stream of small backend tasks — new products, price changes, festive sale banners, discount codes, broken apps. With monthly store management, I handle the day-to-day of your Shopify or WooCommerce store so campaigns go live on time and the store keeps performing.",
+      "Send tasks over WhatsApp or email and get a clear update when each is done. Plans include product and collection updates, campaign setup, app troubleshooting, order-flow checks and ongoing speed and SEO upkeep.",
+    ],
     headline: "Run your store without running the backend",
     intro:
       "Product launches, festive sales, new banners, broken apps — running an online store means constant small tasks. I manage the day-to-day of your Shopify or WooCommerce store on a monthly plan, so updates go live on time and the store keeps performing.",
@@ -450,13 +441,19 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "ai-automation",
+    slug: "ai-automation-services",
     icon: "spark",
     title: "AI & Automation Tools",
     short: "Custom tools, AI integrations and workflow automations that save your team hours every week.",
-    seoTitle: "AI & Automation Development — Custom Tools, Chatbots & Workflow Automation",
+    seoTitle: "AI & Automation Services | Custom Tools & Chatbots",
     metaDescription:
-      "Custom AI integrations, chatbots, internal tools and workflow automation (forms, CRM, Slack, Sheets, email) built by a freelance developer. Save hours of manual work every week.",
+      "Custom AI integrations, website chatbots, internal tools and workflow automation — forms, CRM, Slack, Sheets and email — that save your team hours weekly.",
+    h1: "AI & Automation Services — Custom Tools, Chatbots & Workflows",
+    keywords: ["AI automation services", "business process automation", "AI chatbot for website", "workflow automation developer", "Zapier Make n8n expert", "OpenAI API integration"],
+    about: [
+      "Repetitive work — copying data between tools, sending the same updates, answering the same questions — is exactly what software should do for you. I build workflow automations that connect your website forms, CRM, Google Sheets, Slack, email and WhatsApp, plus custom internal tools when off-the-shelf options don't fit.",
+      "Where AI genuinely helps, I integrate it through the OpenAI and Claude APIs: website chat assistants, content helpers and smart search. Keys stay on the server, only the data each feature needs is sent, and everything is documented for your team.",
+    ],
     headline: "Let software do the repetitive work",
     intro:
       "If your team copies data between tools, sends the same updates by hand or answers the same questions every day, it can be automated. I build custom internal tools, AI-powered features and integrations that connect your website, forms, CRM, Slack and spreadsheets.",
@@ -500,8 +497,6 @@ export const serviceBySlug = (slug: string) => services.find((s) => s.slug === s
 
 /* ─────────────────────────────── WORK ─────────────────────────────── */
 
-export const workCategories = ["SaaS & Web Apps", "Custom Websites", "WordPress", "WooCommerce", "Shopify"] as const;
-export type WorkCategory = (typeof workCategories)[number];
 
 export type CaseStudy = {
   slug: string;
@@ -540,7 +535,7 @@ export const caseStudies: CaseStudy[] = [
     live: "https://pageframe-lake.vercel.app/",
     art: "pageframe",
     accent: "#FF6B2C",
-    services: ["web-app-development", "ai-automation"],
+    services: ["web-app-development", "ai-automation-services"],
   },
   {
     slug: "bytevitals-panel",
@@ -578,7 +573,7 @@ export const caseStudies: CaseStudy[] = [
     live: "https://www.bytevitals.com",
     art: "agency",
     accent: "#3DDC97",
-    services: ["website-development", "seo"],
+    services: ["website-development", "seo-services"],
   },
   {
     slug: "wfh-request-manager",
@@ -597,7 +592,7 @@ export const caseStudies: CaseStudy[] = [
     note: "Internal tool · walkthrough on request",
     art: "wfh",
     accent: "#4FB3FF",
-    services: ["web-app-development", "ai-automation"],
+    services: ["web-app-development", "ai-automation-services"],
   },
 ];
 
@@ -659,13 +654,6 @@ export const clientProjects: ClientProject[] = [
   cp("Kidopazl Worksheets", "https://worksheet.kidopazl.com/", "WordPress", "Full website build", "Education"),
 ];
 
-export const categoryColor: Record<WorkCategory, string> = {
-  "SaaS & Web Apps": "#9B8CFF",
-  "Custom Websites": "#FF6B2C",
-  WordPress: "#4FB3FF",
-  WooCommerce: "#C38BFF",
-  Shopify: "#3DDC97",
-};
 
 /* ───────────────────────────── ABOUT / MISC ───────────────────────────── */
 
@@ -720,7 +708,7 @@ export const workflow = [
   { title: "Discovery call", body: "A free 20-minute call to understand your goals, audience and budget." },
   { title: "Proposal & quote", body: "A clear scope, timeline and fixed price — no hidden costs." },
   { title: "Design & build", body: "Regular previews so you see progress and give feedback early." },
-  { title: "Launch", body: "Testing, speed optimisation, SEO setup and a smooth go-live." },
+  { title: "Launch", body: "Testing, speed optimization, SEO setup and a smooth go-live." },
   { title: "Support", body: "Training, fixes and an optional monthly care plan." },
 ];
 
@@ -735,7 +723,7 @@ export const experience = [
     company: "Freelance",
     role: "Freelance Web Developer",
     period: "Alongside full-time roles",
-    body: "Websites, Shopify and WooCommerce stores, speed optimisation, SEO and web apps for clients and agencies worldwide.",
+    body: "Websites, Shopify and WooCommerce stores, speed optimization, SEO and web apps for clients and agencies worldwide.",
   },
   {
     company: "BrightRays",
@@ -778,7 +766,7 @@ export const homeFaqs = [
   },
   {
     q: "Will my website be fast and SEO-friendly?",
-    a: "Yes — speed optimisation and on-page SEO setup are part of every build, not optional extras. I target green Core Web Vitals and a 90+ PageSpeed score.",
+    a: "Yes — speed optimization and on-page SEO setup are part of every build, not optional extras. I target green Core Web Vitals and a 90+ PageSpeed score.",
   },
   {
     q: "How do we get started?",
@@ -786,4 +774,7 @@ export const homeFaqs = [
   },
 ];
 
-export const budgets = ["Under ₹40,000 / $500", "₹40,000 – ₹1.5L / $500 – $2,000", "Above ₹1.5L / $2,000+", "Monthly plan", "Not sure yet"];
+
+/** Light projections for client components (keeps page copy out of the JS bundle). */
+export const serviceLinks = services.map(({ slug, title, short, icon }) => ({ slug, title, short, icon }));
+export const projectCards = caseStudies.map(({ slug, title, kind, year, summary, stack, live, accent }) => ({ slug, title, kind, year, summary, stack, live, accent }));

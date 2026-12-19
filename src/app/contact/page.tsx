@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { site, homeFaqs } from "@/lib/site";
+import { site, homeFaqs, serviceLinks } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 import { simplePageSchema } from "@/lib/schema";
 import { waLink } from "@/lib/lead";
@@ -13,9 +13,9 @@ import { FadeUp, SectionLabel } from "@/components/Reveal";
 import Clock from "@/components/Clock";
 
 export const metadata: Metadata = pageMeta({
-  title: "Contact — Get a Free Quote for Your Website, Store or App",
+  title: "Hire a Freelance Web Developer — Free Quote",
   description:
-    "Contact Prince Gupta for a free quote on your website, Shopify or WooCommerce store, web app, speed optimisation or SEO project. Reply within 24 hours — or chat on WhatsApp.",
+    "Get a free quote for your website, Shopify or WooCommerce store, web app, speed optimization or SEO project. Replies within 24 hours, or chat on WhatsApp.",
   path: "/contact",
 });
 
@@ -30,7 +30,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={simplePageSchema("ContactPage", "Contact", "/contact")} />
       <PageHero
-        eyebrow={site.responseTime}
+        h1="Contact Prince Gupta — Hire a Freelance Web Developer"
         title="Let's talk about"
         accent="your project"
         lead="Tell me a little about what you need and I'll get back to you with ideas, a timeline and a clear quote. Prefer chatting? WhatsApp is the fastest way to reach me."
@@ -41,7 +41,7 @@ export default function ContactPage() {
         <div className="container-x grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
           <FadeUp>
             <Suspense fallback={<div className="h-[720px] rounded-[1.75rem] border border-line bg-ink-2" />}>
-              <LeadForm />
+              <LeadForm services={serviceLinks.map(({ slug, title }) => ({ slug, title }))} />
             </Suspense>
           </FadeUp>
 

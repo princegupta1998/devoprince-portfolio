@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "motion/react";
 import { FadeUp } from "./Reveal";
 
+/** Accordion. Answers stay in the HTML (good for SEO); height animates with CSS grid rows. */
 export default function Faq({ items, idPrefix = "faq" }: { items: { q: string; a: string }[]; idPrefix?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -23,21 +23,20 @@ export default function Faq({ items, idPrefix = "faq" }: { items: { q: string; a
                 <span className={`text-lg font-medium tracking-tight transition-colors md:text-2xl ${on ? "text-bone" : "text-bone/75 group-hover:text-bone"}`}>{f.q}</span>
                 <span className={`relative grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${on ? "border-ember bg-ember text-ink" : "border-line"}`} aria-hidden>
                   <span className="absolute h-px w-3.5 bg-current" />
-                  <motion.span className="absolute h-3.5 w-px bg-current" animate={{ rotate: on ? 90 : 0, opacity: on ? 0 : 1 }} />
+                  <span className={`absolute h-3.5 w-px bg-current transition-transform duration-500 ${on ? "rotate-90 opacity-0" : ""}`} />
                 </span>
               </button>
             </h3>
-            <motion.div
+            <div
               id={`${idPrefix}-a-${i}`}
               role="region"
               aria-labelledby={`${idPrefix}-q-${i}`}
-              initial={false}
-              animate={{ height: on ? "auto" : 0, opacity: on ? 1 : 0 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
+              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
             >
-              <p className="max-w-2xl pb-7 leading-relaxed text-mute">{f.a}</p>
-            </motion.div>
+              <div className="overflow-hidden">
+                <p className="max-w-2xl pb-7 leading-relaxed text-mute">{f.a}</p>
+              </div>
+            </div>
           </FadeUp>
         );
       })}

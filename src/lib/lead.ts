@@ -1,4 +1,4 @@
-import { site } from "./site";
+import { site } from "./brand";
 
 /** WhatsApp link — pre-filled message when a number is configured. */
 export function waLink(text = "Hi Prince, I found you on devoprince.com and I'd like to discuss a project.") {

@@ -1,21 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { caseStudies, type CaseStudy } from "@/lib/site";
-import ProjectArt from "./ProjectArt";
+import type { ProjectCard as CaseStudy } from "@/lib/brand";
 
-function Card({ p, i, total, progress }: { p: CaseStudy; i: number; total: number; progress: MotionValue<number> }) {
-  const targetScale = 1 - (total - 1 - i) * 0.04;
-  const start = i / total;
-  const scale = useTransform(progress, [start, 1], [1, targetScale]);
-  const dim = useTransform(progress, [start, Math.min(1, start + 1 / total)], [0, i === total - 1 ? 0 : 0.5]);
+type Refs = { card: HTMLElement | null; dim: HTMLDivElement | null };
 
+function Card({ p, i, total, art, refs }: { p: CaseStudy; i: number; total: number; art: React.ReactNode; refs: Refs }) {
   return (
     <div className="sticky top-0 flex h-[100svh] items-center justify-center" style={{ paddingTop: `calc(4.5rem + ${i * 18}px)` }}>
-      <motion.article
-        style={{ scale, transformOrigin: "top center" }}
+      <article
+        ref={(el) => { refs.card = el; }}
+        style={{ transformOrigin: "top center" }}
         className="relative grid h-[min(78svh,720px)] w-full overflow-hidden rounded-[1.75rem] border border-line bg-ink-2 md:grid-cols-[1fr_1.25fr]"
         aria-labelledby={`fw-${p.slug}`}
       >
@@ -49,22 +45,53 @@ function Card({ p, i, total, progress }: { p: CaseStudy; i: number; total: numbe
           </div>
         </div>
         <Link href={`/work/${p.slug}`} tabIndex={-1} aria-hidden className="relative hidden border-l border-line md:block" data-cursor="View">
-          <ProjectArt project={p} />
+          {art}
         </Link>
         <div aria-hidden className="pointer-events-none absolute inset-0 md:hidden" style={{ background: `radial-gradient(90% 60% at 100% 0%, ${p.accent}30, transparent 60%)` }} />
-        <motion.div className="pointer-events-none absolute inset-0 bg-ink" style={{ opacity: dim }} />
-      </motion.article>
+        <div ref={(el) => { refs.dim = el; }} className="pointer-events-none absolute inset-0 bg-ink opacity-0" />
+      </article>
     </div>
   );
 }
 
-export default function FeaturedWork() {
+/**
+ * Sticky stacking cards. Earlier cards shrink and dim as later ones slide over them.
+ * One passive, rAF-throttled scroll listener; `arts` are server-rendered mockups.
+ */
+export default function FeaturedWork({ arts, projects: caseStudies }: { arts: React.ReactNode[]; projects: CaseStudy[] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const refs = useRef<Refs[]>(caseStudies.map(() => ({ card: null, dim: null })));
+
+  useEffect(() => {
+    const total = caseStudies.length;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const el = ref.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const span = r.height - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / (span || 1)));
+      refs.current.forEach((c, i) => {
+        const start = i / total;
+        const local = Math.min(1, Math.max(0, (p - start) / (1 - start || 1)));
+        const scale = 1 - (total - 1 - i) * 0.04 * local;
+        const d = i === total - 1 ? 0 : Math.min(1, Math.max(0, (p - start) * total)) * 0.5;
+        if (c.card) c.card.style.transform = `scale(${scale})`;
+        if (c.dim) c.dim.style.opacity = String(d);
+      });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+  }, []);
+
   return (
     <div ref={ref} className="relative">
       {caseStudies.map((p, i) => (
-        <Card key={p.slug} p={p} i={i} total={caseStudies.length} progress={scrollYProgress} />
+        <Card key={p.slug} p={p} i={i} total={caseStudies.length} art={arts[i]} refs={refs.current[i]} />
       ))}
     </div>
   );

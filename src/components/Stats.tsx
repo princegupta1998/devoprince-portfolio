@@ -1,27 +1,31 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "motion/react";
-import { stats } from "@/lib/site";
+import { stats } from "@/lib/brand";
 import { FadeUp } from "./Reveal";
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const [n, setN] = useState(value);
   useEffect(() => {
-    if (!inView) return;
-    const start = performance.now();
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
-    const step = (t: number) => {
-      const p = Math.min(1, (t - start) / 1600);
-      setN(Math.round((1 - Math.pow(1 - p, 4)) * value));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    setN(0);
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, value]);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const step = (t: number) => {
+        const p = Math.min(1, (t - start) / 1600);
+        setN(Math.round((1 - Math.pow(1 - p, 4)) * value));
+        if (p < 1) raf = requestAnimationFrame(step);
+      };
+      setN(0);
+      raf = requestAnimationFrame(step);
+    }, { rootMargin: "-10% 0px" });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value]);
   return (
     <span ref={ref} className="tabular-nums">
       {n}

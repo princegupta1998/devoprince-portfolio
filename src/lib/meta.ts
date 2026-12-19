@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 
-/** Per-page metadata with canonical, OG and Twitter set consistently. */
+/**
+ * Per-page metadata: absolute title (kept under ~60 chars), description, canonical,
+ * Open Graph and Twitter. Page-level opengraph-image files override `image` automatically.
+ */
 export function pageMeta({
-  title, description, path, image, absoluteTitle = false,
-}: { title: string; description: string; path: string; image?: string; absoluteTitle?: boolean }): Metadata {
+  title, description, path, image, keywords,
+}: { title: string; description: string; path: string; image?: string; keywords?: string[]; absoluteTitle?: boolean }): Metadata {
   const img = image || "/opengraph-image";
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: { absolute: title },
     description,
+    keywords: keywords?.length ? keywords : undefined,
     alternates: { canonical: path },
     openGraph: {
       type: "website",

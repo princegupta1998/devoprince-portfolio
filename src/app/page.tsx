@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { site, homeFaqs } from "@/lib/site";
+import { site, homeFaqs, caseStudies, projectCards } from "@/lib/site";
 import { pageMeta } from "@/lib/meta";
 import { homeSchema } from "@/lib/schema";
 import { getWorkItems } from "@/lib/work";
@@ -11,16 +11,17 @@ import Stats from "@/components/Stats";
 import ServiceGrid from "@/components/ServiceGrid";
 import SpeedSection from "@/components/SpeedSection";
 import FeaturedWork from "@/components/FeaturedWork";
-import WorkGrid from "@/components/WorkGrid";
+import WorkCard from "@/components/WorkCard";
 import AuditForm from "@/components/AuditForm";
 import WhyMe from "@/components/WhyMe";
 import Process from "@/components/Process";
 import Engagement from "@/components/Engagement";
 import Testimonials from "@/components/Testimonials";
+import ProjectArt from "@/components/ProjectArt";
 import Faq from "@/components/Faq";
 import { RevealText, SectionLabel, FadeUp } from "@/components/Reveal";
 
-export const metadata: Metadata = pageMeta({ title: site.title, description: site.description, path: "/", absoluteTitle: true });
+export const metadata: Metadata = pageMeta({ title: site.title, description: site.description, path: "/", keywords: site.keywords });
 
 export default function Home() {
   const clientWork = getWorkItems().filter((w) => !w.caseStudy);
@@ -44,7 +45,7 @@ export default function Home() {
             </h2>
             <FadeUp className="space-y-6">
               <p className="text-lg leading-relaxed text-bone/70">
-                No agency layers, no hand-offs. You work directly with me from the first call to launch day and after — and you always know what&apos;s happening.
+                I&apos;m a freelance web developer in India helping businesses worldwide as a WordPress developer, Shopify &amp; WooCommerce developer and Next.js developer. No agency layers, no hand-offs — you work directly with me from the first call to launch day and after.
               </p>
               <Link href="/about" className="group inline-flex items-center gap-3 text-sm font-medium">
                 <span className="grid h-10 w-10 place-items-center rounded-full border border-line transition-all duration-500 group-hover:rotate-45 group-hover:border-ember group-hover:bg-ember group-hover:text-ink">↗</span>
@@ -94,7 +95,7 @@ export default function Home() {
             </h2>
             <FadeUp className="max-w-sm text-mute">Case studies from custom apps and websites, plus 100+ sites and stores shipped on WordPress, WooCommerce and Shopify.</FadeUp>
           </div>
-          <div className="mt-10 md:mt-16"><FeaturedWork /></div>
+          <div className="mt-10 md:mt-16"><FeaturedWork projects={projectCards} arts={caseStudies.map((c) => <ProjectArt key={c.slug} project={c} />)} /></div>
 
           <div className="mt-24 md:mt-32">
             <FadeUp className="mb-10 flex flex-wrap items-end justify-between gap-6">
@@ -105,7 +106,16 @@ export default function Home() {
                 View full portfolio <span className="transition-transform duration-500 group-hover:rotate-45">↗</span>
               </Link>
             </FadeUp>
-            <WorkGrid items={clientWork} limit={6} />
+            <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+              {clientWork.slice(0, 6).map((w, i) => (
+                <FadeUp as="li" key={w.key} delay={(i % 3) * 0.08}><WorkCard item={w} /></FadeUp>
+              ))}
+            </ul>
+            <div className="mt-14 flex justify-center">
+              <Link href="/work" className="group inline-flex items-center gap-3 rounded-full border border-line px-6 py-3 text-sm transition-colors hover:border-bone/40">
+                See all {clientWork.length + caseStudies.length} projects <span className="transition-transform duration-500 group-hover:translate-x-1">→</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

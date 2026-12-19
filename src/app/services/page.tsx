@@ -16,9 +16,9 @@ import { WhatsAppIcon } from "@/components/Icon";
 import { SectionLabel, RevealText } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMeta({
-  title: "Web Development Services — Websites, Shopify, WooCommerce, SEO & More",
+  title: "Web Development Services in India | Prince Gupta",
   description:
-    "Freelance web development services: websites, e-commerce, Shopify stores, web apps, speed optimisation, SEO, maintenance, store management and AI automation. Get a free quote.",
+    "Websites, e-commerce, Shopify stores, web apps, speed optimization, SEO, maintenance and AI automation from a freelance web developer in India. Free quote.",
   path: "/services",
 });
 
@@ -42,7 +42,7 @@ export default function ServicesPage() {
         }}
       />
       <PageHero
-        eyebrow={`${services.length} services · one developer`}
+        h1="Web Development Services — Websites, Stores, SEO & More"
         title="Services that grow"
         accent="your business online"
         lead="Whether you need a new website, an online store, faster pages, more Google traffic or a developer on call every month — here's everything I can do for you."

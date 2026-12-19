@@ -2,13 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { motion, AnimatePresence } from "motion/react";
-import { services, budgets, site } from "@/lib/site";
+import { budgets, site } from "@/lib/brand";
 import { submitLead, waLink, leadToText, mailtoLink, type Lead } from "@/lib/lead";
 import { WhatsAppIcon } from "./Icon";
 
 const AUDIT = "Free speed & SEO audit";
-const serviceOptions = [...services.map((s) => s.title), AUDIT, "Something else"];
 
 type Status = "idle" | "sending" | "sent" | "fallback" | "error";
 
@@ -48,7 +46,8 @@ function Chips({ options, value, onChange, name }: { options: string[]; value: s
   );
 }
 
-export default function LeadForm() {
+export default function LeadForm({ services }: { services: { slug: string; title: string }[] }) {
+  const serviceOptions = [...services.map((s) => s.title), AUDIT, "Something else"];
   const params = useSearchParams();
   const [lead, setLead] = useState<Lead>({ name: "", email: "", phone: "", service: "", budget: "", website: "", message: "" });
   const [bot, setBot] = useState(false);
@@ -59,7 +58,7 @@ export default function LeadForm() {
     if (!p) return;
     const s = p === "free-audit" ? AUDIT : services.find((x) => x.slug === p)?.title;
     if (s) setLead((l) => ({ ...l, service: s }));
-  }, [params]);
+  }, [params, services]);
 
   const set = (k: keyof Lead) => (v: string) => setLead((l) => ({ ...l, [k]: v }));
 
@@ -72,17 +71,17 @@ export default function LeadForm() {
 
   if (status === "sent") {
     return (
-      <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex min-h-[480px] flex-col items-center justify-center rounded-[1.75rem] border border-line bg-ink-2 p-10 text-center" role="status">
+      <div className="fade-up flex min-h-[480px] flex-col items-center justify-center rounded-[1.75rem] border border-line bg-ink-2 p-10 text-center" role="status">
         <svg viewBox="0 0 52 52" className="h-20 w-20" aria-hidden>
-          <motion.circle cx="26" cy="26" r="24" fill="none" stroke="#3ddc97" strokeWidth="2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.8 }} />
-          <motion.path d="M15 27l7 7 15-15" fill="none" stroke="#3ddc97" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.6, duration: 0.5 }} />
+          <circle className="draw" pathLength={1} cx="26" cy="26" r="24" fill="none" stroke="#3ddc97" strokeWidth="2" />
+          <path className="draw" pathLength={1} style={{ animationDelay: "0.6s" }} d="M15 27l7 7 15-15" fill="none" stroke="#3ddc97" strokeWidth="3" strokeLinecap="round" />
         </svg>
         <h2 className="mt-8 text-4xl font-semibold tracking-[-0.04em]">Thanks, {lead.name.split(" ")[0] || "there"}!</h2>
         <p className="mt-3 max-w-sm text-mute">Your enquiry is in. I&apos;ll reply to <span className="text-bone">{lead.email}</span> within 24 hours. For anything urgent, WhatsApp is fastest.</p>
         <a href={waLink(leadToText(lead))} target="_blank" rel="noopener" className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-sm font-medium text-[#062b14]">
           <WhatsAppIcon className="h-4 w-4" /> Message on WhatsApp
         </a>
-      </motion.div>
+      </div>
     );
   }
 
@@ -137,13 +136,8 @@ export default function LeadForm() {
       </div>
       <p id="form-note" className="mt-4 text-xs text-dim">No spam, ever. Your details are only used to reply to your enquiry.</p>
 
-      <AnimatePresence>
         {(status === "fallback" || status === "error") && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="mt-6 rounded-2xl border border-ember/40 bg-ember/[0.07] p-5"
+          <div className="fade-up mt-6 rounded-2xl border border-ember/40 bg-ember/[0.07] p-5"
             role="alert"
           >
             <p className="font-medium">{status === "error" ? "Couldn't send right now." : "Almost done — pick how to send it:"}</p>
@@ -154,9 +148,9 @@ export default function LeadForm() {
               </a>
               <a href={mailtoLink(lead)} className="rounded-full border border-line px-5 py-2.5 text-sm">Email {site.email}</a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+
     </form>
   );
 }

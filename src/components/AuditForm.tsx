@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { submitLead, waLink, leadToText, mailtoLink, type Lead } from "@/lib/lead";
 import { WhatsAppIcon } from "./Icon";
 import { RevealText, FadeUp } from "./Reveal";
@@ -23,7 +22,7 @@ export default function AuditForm() {
     <section aria-labelledby="audit-title" className="container-x py-16 md:py-24">
       <div className="relative overflow-hidden rounded-[2rem] border border-line bg-ink-2 px-6 py-14 md:px-14 md:py-20">
         <div aria-hidden className="absolute inset-0 grid-bg opacity-60" />
-        <div aria-hidden className="absolute -left-20 -top-20 h-72 w-72 animate-blob rounded-full bg-[#3ddc97]/15 blur-3xl" />
+        <div aria-hidden className="absolute -left-20 -top-20 h-72 w-72 md:animate-blob rounded-full bg-[radial-gradient(circle,rgba(61,220,151,0.22),transparent_65%)]" />
         <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-[#3ddc97]/15 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-[#3ddc97]">
@@ -38,14 +37,13 @@ export default function AuditForm() {
             </FadeUp>
           </div>
           <FadeUp>
-            <AnimatePresence mode="wait">
               {status === "sent" ? (
-                <motion.div key="ok" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-[#3ddc97]/40 bg-[#3ddc97]/10 p-8" role="status">
+                <div className="fade-up rounded-2xl border border-[#3ddc97]/40 bg-[#3ddc97]/10 p-8" role="status">
                   <p className="text-2xl font-semibold tracking-tight">Request received ✓</p>
                   <p className="mt-2 text-bone/70">I&apos;ll review your site and send the audit to {email}.</p>
-                </motion.div>
+                </div>
               ) : (
-                <motion.form key="form" onSubmit={submit} className="space-y-3">
+                <form onSubmit={submit} className="space-y-3">
                   <label className="sr-only" htmlFor="audit-url">Website URL</label>
                   <input id="audit-url" required value={website} onChange={(e) => setWebsite(e.target.value)} placeholder="yourwebsite.com" className="w-full rounded-full border border-line bg-ink px-6 py-4 text-[15px] outline-none transition-colors focus:border-ember" />
                   <label className="sr-only" htmlFor="audit-email">Email</label>
@@ -60,9 +58,8 @@ export default function AuditForm() {
                       <a href={mailtoLink(lead)} className="rounded-full border border-line px-5 py-2.5 text-sm">Send via email</a>
                     </div>
                   )}
-                </motion.form>
+                </form>
               )}
-            </AnimatePresence>
           </FadeUp>
         </div>
       </div>

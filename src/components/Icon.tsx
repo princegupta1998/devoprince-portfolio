@@ -1,4 +1,4 @@
-import type { ServiceIconKey } from "@/lib/site";
+import type { ServiceIconKey } from "@/lib/brand";
 
 const paths: Record<ServiceIconKey, React.ReactNode> = {
   web: (<><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 9h18M7 6.5h.01M9.5 6.5h.01M9 13l-2 2 2 2M15 13l2 2-2 2" /></>),

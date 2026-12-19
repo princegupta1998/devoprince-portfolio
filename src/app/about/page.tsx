@@ -7,7 +7,8 @@ import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Stats from "@/components/Stats";
 import Timeline from "@/components/Timeline";
-import StackPlayground from "@/components/StackPlayground";
+import dynamic from "next/dynamic";
+const StackPlayground = dynamic(() => import("@/components/StackPlayground"));
 import WhyMe from "@/components/WhyMe";
 import CtaBand from "@/components/CtaBand";
 import Btn from "@/components/Btn";
@@ -15,9 +16,9 @@ import { WhatsAppIcon } from "@/components/Icon";
 import { FadeUp, RevealText, SectionLabel } from "@/components/Reveal";
 
 export const metadata: Metadata = pageMeta({
-  title: "About Prince Gupta — Freelance Web Developer with 5+ Years' Experience",
+  title: "About Prince Gupta — Freelance Web Developer, India",
   description:
-    "Meet Prince Gupta, a freelance web developer from Uttar Pradesh, India with 5+ years' experience and 100+ websites, Shopify and WooCommerce stores and web apps shipped worldwide.",
+    "Meet Prince Gupta, a freelance web developer from Uttar Pradesh, India with 5+ years' experience and 100+ websites, stores and web apps shipped worldwide.",
   path: "/about",
 });
 
@@ -26,7 +27,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={simplePageSchema("AboutPage", "About", "/about")} />
       <PageHero
-        eyebrow={`${site.years}+ years · 100+ projects`}
+        h1="About Prince Gupta — Freelance Web Developer in India"
         title="Hi, I'm Prince."
         accent="I build for the web."
         lead={about.intro}
