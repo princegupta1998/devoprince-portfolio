@@ -18,6 +18,9 @@ export const site = {
     "hire freelance web developer",
     "web developer for hire",
     "website developer India",
+    "freelance web developer Noida",
+    "web developer Noida",
+    "web developer Delhi NCR",
     "Shopify developer India",
     "WordPress developer India",
     "WooCommerce developer",
@@ -31,7 +34,7 @@ export const site = {
     "Devoprince",
   ],
   years: 5,
-  location: { city: "Hardoi", region: "Uttar Pradesh", country: "India", countryCode: "IN" },
+  location: { city: "Noida", region: "Uttar Pradesh", country: "India", countryCode: "IN" },
   email: "contact@devoprince.com",
 
   /**

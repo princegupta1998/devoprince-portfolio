@@ -659,7 +659,7 @@ export const clientProjects: ClientProject[] = [
 
 export const about = {
   intro:
-    "I'm Prince Gupta — a freelance web developer from Uttar Pradesh, India. For 5+ years I've built websites, online stores and web apps for businesses in India, Canada, the UAE, Portugal and South Africa. You work directly with me, from the first call to launch and beyond.",
+    "I'm Prince Gupta — a freelance web developer based in Noida (Delhi NCR), India. For 5+ years I've built websites, online stores and web apps for businesses in India, Canada, the UAE, Portugal and South Africa. You work directly with me, from the first call to launch and beyond.",
   story: [
     "I started in 2022 as an intern at a web agency and was shipping live client sites within weeks. Over the next few years I grew into a full stack developer and team lead, building 50+ websites there — the fastest went from brief to live in five hours.",
     "Since then I've worked across WordPress, WooCommerce, Shopify and modern React/Next.js, and today I also look after a portfolio of 100+ production websites: building, auditing, speeding up and keeping them healthy.",
