@@ -42,7 +42,7 @@ export default function PageHero({
                 </p>
               )
             )}
-            <Display className="max-w-5xl text-[2.9rem] font-semibold leading-[0.95] tracking-[-0.05em] sm:text-6xl md:text-7xl lg:text-[5.6rem]">
+            <Display className="t-page max-w-5xl font-semibold leading-[0.95] tracking-[-0.05em]">
               <span className="sr-only">{accent ? `${title} ${accent}` : title}</span>
               <span aria-hidden>
                 <RiseText text={title} />

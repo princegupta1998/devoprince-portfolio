@@ -117,8 +117,8 @@ export default function Nav({ services }: { services: ServiceLink[] }) {
                 <WhatsAppIcon />
               </a>
             </Magnetic>
-            <Magnetic className="hidden md:inline-block">
-              <Link href="/contact" className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-bone px-5 py-3 text-sm font-medium text-ink">
+            <Magnetic className="inline-block">
+              <Link href="/contact" className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-bone px-4 py-2.5 text-[13px] font-medium text-ink sm:px-5 sm:py-3 sm:text-sm">
                 <span className="absolute inset-0 translate-y-full rounded-full bg-ember transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] group-hover:translate-y-0" />
                 <span className="relative">Get a quote</span>
                 <span className="relative transition-transform duration-500 group-hover:rotate-45">↗</span>

@@ -18,7 +18,7 @@ export default function WhatsAppFloat() {
   }, []);
 
   return (
-    <div className="fade-in fixed bottom-5 right-5 z-[60] flex items-end gap-3 md:bottom-7 md:right-7" style={{ animationDelay: "1s" }}>
+    <div className="fade-in fixed bottom-4 right-4 z-[60] sm:bottom-5 sm:right-5 flex items-end gap-3 md:bottom-7 md:right-7" style={{ animationDelay: "1s" }}>
       <a
         href={waLink()}
         target="_blank"
@@ -36,10 +36,10 @@ export default function WhatsAppFloat() {
         rel="noopener"
         aria-label="Chat with Prince on WhatsApp"
         data-cursor="Chat"
-        className="relative grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/40 transition-transform duration-300 hover:scale-110"
+        className="relative grid h-12 w-12 place-items-center rounded-full bg-[#25D366] sm:h-14 sm:w-14 text-white shadow-xl shadow-black/40 transition-transform duration-300 hover:scale-110"
       >
         <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-30 [animation-duration:2.4s] motion-reduce:animate-none" aria-hidden />
-        <WhatsAppIcon className="relative h-7 w-7" />
+        <WhatsAppIcon className="relative h-6 w-6 sm:h-7 sm:w-7" />
       </a>
     </div>
   );

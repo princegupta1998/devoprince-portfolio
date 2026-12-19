@@ -16,7 +16,7 @@ export default function Footer() {
           <span className="h-2 w-2 animate-pulse-dot rounded-full bg-[#3ddc97]" />
           <span className="eyebrow">{site.availability}</span>
         </div>
-        <p className="mt-8 text-[13vw] font-semibold leading-[0.88] tracking-[-0.06em] md:text-[8.5vw] 2xl:text-[9rem]">
+        <p className="t-footer mt-8 font-semibold leading-[0.88] tracking-[-0.06em]">
           <RevealText text="Have a project" className="block" />
           <span className="block">
             <RevealText text="in" delay={0.05} />{" "}
@@ -73,7 +73,7 @@ export default function Footer() {
         </div>
 
         <svg aria-hidden data-reveal="up" viewBox="0 0 1000 190" className="mt-16 block w-full select-none">
-          <text x="500" y="160" textAnchor="middle" fontSize="218" fontWeight="600" letterSpacing="-14" fill="rgba(236,232,225,0.06)" style={{ fontFamily: "var(--font-geist-sans)" }}>
+          <text x="4" y="160" fontSize="218" fontWeight="600" textLength="992" lengthAdjust="spacingAndGlyphs" fill="rgba(236,232,225,0.06)" style={{ fontFamily: "var(--font-geist-sans)" }}>
             devoprince
           </text>
         </svg>

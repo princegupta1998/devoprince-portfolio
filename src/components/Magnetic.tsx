@@ -8,7 +8,7 @@ export default function Magnetic({ children, strength = 0.35, className = "" }: 
   return (
     <div
       ref={ref}
-      className={`inline-block transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${className}`}
+      className={`${/\b(hidden|block|inline-block|flex|grid)\b/.test(className) ? "" : "inline-block "}transition-transform duration-500 ease-[cubic-bezier(.16,1,.3,1)] ${className}`}
       onPointerMove={(e) => {
         const el = ref.current;
         if (e.pointerType !== "mouse" || !el) return;

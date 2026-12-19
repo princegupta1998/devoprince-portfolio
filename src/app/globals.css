@@ -163,3 +163,20 @@
 .page-curtain { animation: curtain 0.7s cubic-bezier(0.85, 0, 0.15, 1) forwards; }
 .page-enter { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
 @media (prefers-reduced-motion: reduce) { .page-curtain { display: none; } }
+
+/* ── fluid display type: scales with BOTH width and height, so short laptop
+      screens (1366×768, 1536×864 @125%) and landscape phones never overflow ── */
+.t-hero { font-size: min(13vw, 13svh); }
+@media (min-width: 640px) { .t-hero { font-size: min(10.5vw, 13svh); } }
+@media (min-width: 768px) { .t-hero { font-size: min(7.4vw, 14.5svh); } }
+@media (min-width: 1536px) { .t-hero { font-size: min(8.4rem, 14.5svh); } }
+
+.t-page { font-size: min(2.5rem, 12vw); }
+@media (min-width: 380px) { .t-page { font-size: 2.9rem; } }
+@media (min-width: 640px) { .t-page { font-size: 3.75rem; } }
+@media (min-width: 768px) { .t-page { font-size: min(4.5rem, 11svh); } }
+@media (min-width: 1024px) { .t-page { font-size: min(5.6rem, 12svh); } }
+
+.t-footer { font-size: 13vw; }
+@media (min-width: 768px) { .t-footer { font-size: min(8.5vw, 17svh); } }
+@media (min-width: 1536px) { .t-footer { font-size: min(9rem, 17svh); } }

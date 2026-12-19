@@ -108,7 +108,7 @@ export default function Hero() {
           </h1>
         </div>
 
-        <p className="mt-8 text-[13.5vw] font-semibold leading-[0.9] tracking-[-0.06em] sm:text-[11vw] md:text-[8.6vw] 2xl:text-[9.5rem]">
+        <p className="t-hero mt-8 font-semibold leading-[0.9] tracking-[-0.06em]">
           <span className="sr-only">Super-fast websites, Shopify stores, WooCommerce stores and web apps that grow your business.</span>
           <span aria-hidden>
             <Line delay={0.05}><span className="serif-i font-normal text-ember">Super-fast</span></Line>
