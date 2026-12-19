@@ -32,31 +32,22 @@ export function leadToText(l: Lead) {
     .join("\n");
 }
 
-const FORM_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
-export const hasEmailBackend = !!FORM_KEY;
+/** Time the page was opened — used by the server to drop instant bot submissions. */
+const startedAt = typeof window !== "undefined" ? Date.now() : 0;
 
 /**
- * Sends the lead by email through Web3Forms (free — set NEXT_PUBLIC_WEB3FORMS_KEY).
- * Returns "sent" on success, or "fallback" when no key is set so the UI can
- * hand off to WhatsApp / the user's mail app instead.
+ * Sends the lead to /api/contact (Resend, server-side — no CORS issues).
+ * "fallback" = email isn't configured yet (no RESEND_API_KEY) → UI offers WhatsApp / mail app.
  */
 export async function submitLead(l: Lead, botcheck = false): Promise<"sent" | "fallback" | "error"> {
-  if (botcheck) return "sent";
-  if (!FORM_KEY) return "fallback";
   try {
-    const res = await fetch("https://api.web3forms.com/submit", {
+    const res = await fetch("/api/contact", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        access_key: FORM_KEY,
-        subject: `New enquiry: ${l.service || "Project"} — ${l.name}`,
-        from_name: "devoprince.com",
-        replyto: l.email,
-        ...l,
-      }),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...l, botcheck: botcheck ? "1" : "", startedAt }),
     });
-    const data = await res.json().catch(() => ({}));
-    return res.ok && data.success !== false ? "sent" : "error";
+    if (res.status === 501) return "fallback";
+    return res.ok ? "sent" : "error";
   } catch {
     return "error";
   }
