@@ -1,24 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
 declare global {
   interface Window { __lenis?: Lenis }
 }
 
-export function scrollToHash(hash: string) {
-  const el = hash === "#top" ? document.body : document.querySelector(hash);
-  if (!el) return;
-  if (window.__lenis) window.__lenis.scrollTo(el as HTMLElement, { offset: 0, duration: 1.4 });
-  else el.scrollIntoView({ behavior: "smooth" });
-}
-
 export default function SmoothScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, smoothWheel: true });
+    const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     window.__lenis = lenis;
     let raf = 0;
     const loop = (t: number) => { lenis.raf(t); raf = requestAnimationFrame(loop); };
@@ -28,13 +23,12 @@ export default function SmoothScroll() {
       const a = (e.target as HTMLElement).closest("a[href^='#']") as HTMLAnchorElement | null;
       if (!a) return;
       const hash = a.getAttribute("href")!;
-      if (hash.length < 2) return;
+      const el = hash.length > 1 ? document.querySelector(hash) : null;
+      if (!el) return;
       e.preventDefault();
-      scrollToHash(hash);
-      history.replaceState(null, "", hash === "#top" ? location.pathname : hash);
+      lenis.scrollTo(el as HTMLElement, { offset: -80, duration: 1.4 });
     };
     document.addEventListener("click", onClick);
-
     return () => {
       cancelAnimationFrame(raf);
       document.removeEventListener("click", onClick);
@@ -42,5 +36,12 @@ export default function SmoothScroll() {
       delete window.__lenis;
     };
   }, []);
+
+  // reset scroll on route change
+  useEffect(() => {
+    window.__lenis?.scrollTo(0, { immediate: true, force: true });
+    window.__lenis?.start();
+  }, [pathname]);
+
   return null;
 }

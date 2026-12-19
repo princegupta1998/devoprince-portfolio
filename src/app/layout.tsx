@@ -6,6 +6,10 @@ import { site } from "@/lib/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import Preloader from "@/components/Preloader";
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const instrument = localFont({
@@ -26,7 +30,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s — ${site.name}` },
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   keywords: site.keywords,
   applicationName: site.brand,
@@ -37,15 +41,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   formatDetection: { email: false, telephone: false, address: false },
   openGraph: {
-    type: "profile",
+    type: "website",
     url: "/",
     siteName: `${site.name} · ${site.brand}`,
     title: site.title,
     description: site.description,
     locale: "en_IN",
-    firstName: "Prince",
-    lastName: "Gupta",
-    username: "devoprince",
   },
   twitter: {
     card: "summary_large_image",
@@ -73,7 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }}
         />
         <noscript>
-          <style>{`.preloader{display:none!important}`}</style>
+          <style>{`.preloader{display:none!important}.tpl{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
       <body className="bg-ink text-bone">
@@ -86,8 +87,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Preloader />
         <SmoothScroll />
         <Cursor />
-        {children}
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <WhatsAppFloat />
         <div className="grain" aria-hidden />
+        <Analytics />
       </body>
     </html>
   );

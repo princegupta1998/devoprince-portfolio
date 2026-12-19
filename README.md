@@ -1,50 +1,41 @@
-# Prince Gupta — Portfolio (devoprince.com)
+# Prince Gupta — Freelance Web Developer (devoprince.com)
 
 Next.js 15 · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lenis
 
-## Run locally
+## Pages
+| Route | Purpose |
+|---|---|
+| `/` | Home — hero, services, speed, featured work, free-audit lead magnet, why me, process, FAQ |
+| `/services` | All 9 services + engagement models |
+| `/services/[slug]` | One SEO landing page per service (9 pages) with FAQ + Service schema |
+| `/work` | Filterable portfolio — SaaS & Web Apps, Custom Websites, E-commerce, WordPress, WooCommerce, Shopify |
+| `/work/[slug]` | Case studies (PageFrame, ByteVitals Panel, ByteVitals Website, WFH Request Manager) |
+| `/about` | Story, experience, toolkit |
+| `/contact` | Lead form + WhatsApp + email (supports `?service=<slug>` pre-selection) |
 
+## Run locally
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm run build      # production build check
+npm run dev     # http://localhost:3000
+npm run build
 ```
 
-## Deploy to Vercel
+## Setup checklist (5 minutes)
 
-1. Push this folder to a new GitHub repo.
-2. In Vercel: **Add New → Project → Import** the repo. The Next.js preset is detected automatically — no settings to change.
-3. (Optional) Add an environment variable `NEXT_PUBLIC_SITE_URL` = `https://devoprince.com` (this is already the default).
-4. **Settings → Domains** → add `devoprince.com` and `www.devoprince.com`, then update DNS at your registrar as Vercel shows.
-5. After the domain is live, submit `https://devoprince.com/sitemap.xml` in Google Search Console.
+All content lives in **`src/lib/site.ts`**.
 
-## Editing content
+1. **WhatsApp number** — set `whatsappNumber` in `site.ts` (e.g. `"919876543210"`, no `+`), or add env var `NEXT_PUBLIC_WHATSAPP_NUMBER` in Vercel. With a number, every WhatsApp button opens a chat with a pre-filled message (including the full enquiry from the contact form).
+2. **Get enquiries by email** — create a free access key at https://web3forms.com (enter `contact@devoprince.com`, the key is emailed to you). In Vercel → Project → Settings → Environment Variables add `NEXT_PUBLIC_WEB3FORMS_KEY` = your key, then redeploy. Without a key, the form still works: it hands the visitor off to WhatsApp or their email app with the message pre-filled.
+3. **Project screenshots** — drop images into `public/work/` named after the project slug, e.g. `public/work/sarayu-weaves.jpg`, `public/work/pageframe.jpg` (1600×1000 works well — capture them with PageFrame). They replace the generated card art automatically.
+4. **Testimonials** — add real ones to `testimonials` in `site.ts`; the section appears automatically.
+5. **Analytics** — enable *Analytics* in your Vercel project dashboard (the script is already included).
 
-All text lives in **`src/lib/site.ts`** — projects, client sites, services, stack, experience, FAQs, socials and SEO title/description. Every section and the structured data (JSON-LD) read from that one file.
+## Deploy (Vercel)
+Push to GitHub → Vercel → Add New → Project → Import → Deploy. Then Settings → Domains → add `devoprince.com`. Submit `https://devoprince.com/sitemap.xml` in Google Search Console.
 
-- **Résumé button:** put your PDF in `/public` (e.g. `prince-gupta-resume.pdf`) and set `resume: "/prince-gupta-resume.pdf"` in `site.ts`.
-- **Availability line:** change `availability` in `site.ts`.
-
-## What's included
-
-**SEO**
-- Keyword-focused title, meta description, canonical URL, Open Graph + Twitter cards
-- Auto-generated OG/Twitter image (`src/app/opengraph-image.tsx`)
-- `sitemap.xml`, `robots.txt`, web manifest, SVG favicon + Apple icon
-- JSON-LD graph: Person, WebSite, ProfilePage, ProfessionalService, ItemList (projects), FAQPage
-- One H1, semantic sections with labelled H2s, real text (no text-in-images)
-- Fully static (SSG) — fast TTFB on Vercel's edge
-
-**Motion**
-- Counter preloader with word cycle and curtain exit (first visit per session only)
-- Lenis smooth scrolling, scroll progress bar, hide-on-scroll header
-- Split-letter hero name, rotating role word, cursor spotlight, animated grain + gradient blobs
-- Custom cursor with contextual labels, magnetic buttons, scramble-text nav links
-- Velocity-reactive marquees, scroll-scrubbed word-by-word About text, number counters
-- Sticky stacking project cards with animated UI mockups
-- Filterable client list with cursor-following preview card
-- Draggable tech-stack playground, scroll-drawn timeline and process lines, animated FAQ
-
-**Accessibility**
-- Respects `prefers-reduced-motion` (disables preloader, smooth scroll, heavy motion)
-- Skip link, visible focus styles, ARIA on menu/accordion/tabs, custom cursor only on mouse devices
+## SEO included
+- Unique title, description, canonical, OG + Twitter image for every page (per-service and per-case-study OG images are generated automatically)
+- JSON-LD: Person, ProfessionalService with offer catalogue, WebSite, Service, FAQPage, BreadcrumbList, CreativeWork, Contact/About/Collection pages
+- `sitemap.xml` (all 20 pages), `robots.txt`, manifest, icons
+- One H1 per page, semantic sections, internal linking between services ↔ work ↔ contact
+- Fully static (SSG) — very fast on Vercel's edge

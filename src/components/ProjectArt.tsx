@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import type { Project } from "@/lib/site";
+import type { CaseStudy as Project } from "@/lib/site";
 
 const Line = ({ w, o = 0.14, h = 6 }: { w: string; o?: number; h?: number }) => (
   <div className="rounded-full" style={{ width: w, height: h, background: `rgba(236,232,225,${o})` }} />

@@ -1,101 +1,144 @@
-import { site, projects, faqs, services, stack, education } from "./site";
+import { site, services, homeFaqs, education, stack, type Service, type CaseStudy } from "./site";
 
-/** JSON-LD graph: Person + WebSite + ProfilePage + ProfessionalService + FAQPage + projects */
-export function buildSchema() {
-  const personId = `${site.url}/#person`;
-  const websiteId = `${site.url}/#website`;
+export const personId = `${site.url}/#person`;
+export const businessId = `${site.url}/#business`;
+export const websiteId = `${site.url}/#website`;
 
+const address = {
+  "@type": "PostalAddress",
+  addressLocality: site.location.city,
+  addressRegion: site.location.region,
+  addressCountry: site.location.countryCode,
+};
+
+export function personNode() {
+  return {
+    "@type": "Person",
+    "@id": personId,
+    name: site.name,
+    alternateName: site.brand,
+    url: site.url,
+    image: `${site.url}/opengraph-image`,
+    email: `mailto:${site.email}`,
+    jobTitle: site.role,
+    description: site.description,
+    address,
+    alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+    knowsAbout: Object.values(stack).flat(),
+    sameAs: site.socials.map((s) => s.href),
+  };
+}
+
+export function businessNode() {
+  return {
+    "@type": "ProfessionalService",
+    "@id": businessId,
+    name: `${site.name} — Freelance Web Developer`,
+    alternateName: site.brand,
+    url: site.url,
+    email: site.email,
+    image: `${site.url}/opengraph-image`,
+    founder: { "@id": personId },
+    address,
+    areaServed: "Worldwide",
+    knowsLanguage: ["en", "hi"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Web development services",
+      itemListElement: services.map((s) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: s.title, url: `${site.url}/services/${s.slug}` },
+      })),
+    },
+  };
+}
+
+export function homeSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      personNode(),
+      businessNode(),
+      { "@type": "WebSite", "@id": websiteId, url: site.url, name: `${site.name} — ${site.brand}`, inLanguage: "en-IN", publisher: { "@id": personId } },
+      faqNode(homeFaqs, "/"),
+    ],
+  };
+}
+
+export function breadcrumbNode(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: `${site.url}${it.path}` })),
+  };
+}
+
+export function faqNode(faqs: { q: string; a: string }[], path: string) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${site.url}${path === "/" ? "" : path}#faq`,
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
+}
+
+export function serviceSchema(s: Service) {
+  const path = `/services/${s.slug}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Person",
-        "@id": personId,
-        name: site.name,
-        alternateName: site.brand,
-        url: site.url,
-        image: `${site.url}/opengraph-image`,
-        email: `mailto:${site.email}`,
-        jobTitle: site.role,
-        description: site.description,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: site.location.city,
-          addressRegion: site.location.region,
-          addressCountry: site.location.countryCode,
-        },
-        alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
-        knowsAbout: Object.values(stack).flat(),
-        sameAs: site.socials.filter((s) => !s.href.includes("wa.link")).map((s) => s.href),
-      },
-      {
-        "@type": "WebSite",
-        "@id": websiteId,
-        url: site.url,
-        name: `${site.name} — ${site.brand}`,
-        description: site.description,
-        inLanguage: "en-IN",
-        publisher: { "@id": personId },
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": `${site.url}/#profile`,
-        url: site.url,
-        name: site.title,
-        isPartOf: { "@id": websiteId },
-        mainEntity: { "@id": personId },
-        dateModified: new Date().toISOString(),
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": `${site.url}/#service`,
-        name: `${site.brand} — Web Development`,
-        url: site.url,
-        email: site.email,
-        founder: { "@id": personId },
+        "@type": "Service",
+        "@id": `${site.url}${path}#service`,
+        name: s.title,
+        serviceType: s.title,
+        description: s.metaDescription,
+        url: `${site.url}${path}`,
+        provider: { "@id": businessId },
         areaServed: "Worldwide",
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: site.location.city,
-          addressRegion: site.location.region,
-          addressCountry: site.location.countryCode,
-        },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: "Web development services",
-          itemListElement: services.map((s) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: s.title, description: s.body },
-          })),
+          name: `${s.title} — what's included`,
+          itemListElement: s.deliverables.map((d) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: d } })),
         },
       },
-      {
-        "@type": "ItemList",
-        "@id": `${site.url}/#work`,
-        name: "Selected work",
-        itemListElement: projects.map((p, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          item: {
-            "@type": "SoftwareApplication",
-            name: p.title,
-            description: p.summary,
-            applicationCategory: "WebApplication",
-            operatingSystem: "Web",
-            ...(p.live ? { url: p.live } : {}),
-            creator: { "@id": personId },
-          },
-        })),
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${site.url}/#faq`,
-        mainEntity: faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
+      businessNode(),
+      breadcrumbNode([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.title, path }]),
+      faqNode(s.faqs, path),
     ],
   };
 }
+
+export function caseStudySchema(c: CaseStudy) {
+  const path = `/work/${c.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${site.url}${path}#work`,
+        name: c.title,
+        headline: `${c.title} — ${c.kind}`,
+        description: c.summary,
+        url: `${site.url}${path}`,
+        creator: { "@id": personId },
+        dateCreated: c.year,
+        keywords: c.stack.join(", "),
+        ...(c.live ? { sameAs: c.live } : {}),
+      },
+      personNode(),
+      breadcrumbNode([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }, { name: c.title, path }]),
+    ],
+  };
+}
+
+export function simplePageSchema(type: "AboutPage" | "ContactPage" | "CollectionPage", name: string, path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": type, "@id": `${site.url}${path}#page`, url: `${site.url}${path}`, name, isPartOf: { "@id": websiteId }, about: { "@id": personId } },
+      personNode(),
+      ...(type === "ContactPage" ? [businessNode()] : []),
+      breadcrumbNode([{ name: "Home", path: "/" }, { name, path }]),
+    ],
+  };
+}
+
