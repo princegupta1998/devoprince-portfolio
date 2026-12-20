@@ -83,7 +83,7 @@ export default function Hero() {
     <section
       ref={ref}
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-24 pt-32 sm:pb-10"
+      className="hero-sec relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-24 pt-32 sm:pb-10"
       onPointerMove={(e) => {
         if (e.pointerType !== "mouse") return;
         const r = e.currentTarget.getBoundingClientRect();

@@ -1,3 +1,4 @@
+import Logo from "./Logo";
 import Link from "next/link";
 import BackToTop from "./BackToTop";
 import { site, services, nav } from "@/lib/site";
@@ -72,11 +73,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <svg aria-hidden data-reveal="up" viewBox="0 0 1000 190" className="mt-16 block w-full select-none">
-          <text x="4" y="160" fontSize="218" fontWeight="600" textLength="992" lengthAdjust="spacingAndGlyphs" fill="rgba(236,232,225,0.06)" style={{ fontFamily: "var(--font-geist-sans)" }}>
-            devoprince
-          </text>
-        </svg>
+        <div data-reveal="up" className="mt-16 select-none text-bone/[0.07]"><Logo className="h-auto w-full" animate={false} /></div>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-6 font-mono text-[11px] uppercase tracking-wider text-mute sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name} · Freelance Web Developer</p>

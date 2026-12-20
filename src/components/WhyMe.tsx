@@ -16,21 +16,21 @@ export default function WhyMe() {
       </ul>
       <FadeUp>
         <div className="overflow-hidden rounded-[1.75rem] border border-line">
-          <div className="grid grid-cols-[1.1fr_1fr_1fr] border-b border-line bg-ink-2 font-mono text-[10px] uppercase tracking-wider">
-            <span className="p-4 text-mute" />
-            <span className="bg-ember p-4 text-ink">Working with me</span>
-            <span className="p-4 text-mute">Typical agency</span>
+          <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1fr)] border-b border-line bg-ink-2 font-mono text-[10px] uppercase tracking-wider">
+            <span className="p-3 text-mute sm:p-4" />
+            <span className="bg-ember p-3 text-ink sm:p-4">Working with me</span>
+            <span className="p-3 text-mute sm:p-4">Typical agency</span>
           </div>
           {comparison.rows.map((r, i) => (
             <FadeUp
               key={r.label}
               y={16}
               delay={0.1 + i * 0.08}
-              className="grid grid-cols-[1.1fr_1fr_1fr] border-b border-line text-sm last:border-b-0"
+              className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1fr)] border-b border-line text-[13px] leading-snug last:border-b-0 sm:text-sm"
             >
-              <span className="p-4 text-mute">{r.label}</span>
-              <span className="flex gap-2 bg-ember/[0.07] p-4 text-bone"><span className="text-[#3ddc97]">✓</span>{r.me}</span>
-              <span className="p-4 text-bone/50">{r.agency}</span>
+              <span className="p-3 text-mute [overflow-wrap:break-word] sm:p-4">{r.label}</span>
+              <span className="flex gap-1.5 bg-ember/[0.07] p-3 text-bone [overflow-wrap:break-word] sm:gap-2 sm:p-4"><span className="text-[#3ddc97]">✓</span>{r.me}</span>
+              <span className="p-3 text-bone/50 [overflow-wrap:break-word] sm:p-4">{r.agency}</span>
             </FadeUp>
           ))}
         </div>

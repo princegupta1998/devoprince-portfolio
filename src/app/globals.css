@@ -180,3 +180,24 @@
 .t-footer { font-size: 13vw; }
 @media (min-width: 768px) { .t-footer { font-size: min(8.5vw, 17svh); } }
 @media (min-width: 1536px) { .t-footer { font-size: min(9rem, 17svh); } }
+
+/* ── logo: "o" is a toggle switch ── */
+.dp-logo { display: block; overflow: visible; }
+.dp-track { fill: #ff6b2c; transition: fill .45s ease; }
+.dp-knob { fill: #ece8e1; transform-box: fill-box; transform-origin: right center; transition: transform .45s cubic-bezier(.5,1.6,.4,1); }
+.dp-logo.is-off .dp-track { fill: #3a3632; }
+.dp-logo.is-off .dp-knob { transform: translateX(var(--travel)); transform-origin: left center; }
+.dp-logo.is-on.dp-anim .dp-track { animation: dpTrack 1.4s ease backwards; }
+.dp-logo.is-on.dp-anim .dp-knob { animation: dpKnob 1.4s cubic-bezier(.6,0,.2,1.35) backwards; }
+@keyframes dpTrack { 0%, 45% { fill: #3a3632; } 70%, 100% { fill: #ff6b2c; } }
+@keyframes dpKnob { 0%, 40% { transform: translateX(var(--travel)); } 75%, 100% { transform: none; } }
+a:hover .dp-logo.is-on .dp-knob, a:focus-visible .dp-logo.is-on .dp-knob { transform: scaleX(1.32); }
+.light-logo .dp-knob { fill: #fff; }
+@media (prefers-reduced-motion: reduce) { .dp-logo .dp-track, .dp-logo .dp-knob { animation: none !important; } }
+
+/* portrait tablets (iPad etc.): lots of height, little width.
+   Bigger headline and a content-height hero so the top half is not empty. */
+@media (min-width: 640px) and (max-width: 1400px) and (orientation: portrait) {
+  .hero-sec { min-height: 0; padding-top: 9.5rem; padding-bottom: 5rem; }
+  .t-hero { font-size: 10.6vw; }
+}

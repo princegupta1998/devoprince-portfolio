@@ -48,6 +48,8 @@ export const site = {
   /** Set to "/prince-gupta-resume.pdf" (file in /public) to show a Résumé link on About. */
   resume: "" as string,
 
+  /** Logo toggle + status pill: true = taking new work. */
+  available: true,
   availability: "Available for new projects",
   responseTime: "Replies within 24 hours",
 

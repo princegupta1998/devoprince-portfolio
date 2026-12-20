@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { nav, site, type ServiceLink } from "@/lib/brand";
 import { waLink } from "@/lib/lead";
 import Scramble from "./Scramble";
+import Logo from "./Logo";
 import Magnetic from "./Magnetic";
 import Clock from "./Clock";
 import { ServiceIcon, WhatsAppIcon } from "./Icon";
@@ -64,13 +65,8 @@ export default function Nav({ services }: { services: ServiceLink[] }) {
       <div ref={bar} className="fixed left-0 right-0 top-0 z-[70] h-[2px] origin-left scale-x-0 bg-ember" aria-hidden />
       <header className={`fixed inset-x-0 top-0 z-[65] transition-transform duration-700 ease-[cubic-bezier(.16,1,.3,1)] ${hidden ? "-translate-y-full" : ""}`}>
         <div className={`container-x flex items-center justify-between py-4 transition-[background-color,backdrop-filter] duration-500 md:py-5 ${scrolled ? "bg-ink/40 backdrop-blur-xl" : ""}`}>
-          <Link href="/" className="group flex items-center gap-2.5" aria-label={`${site.name}, home`}>
-            <span className="relative grid h-9 w-9 place-items-center rounded-full border border-line serif-i text-xl transition-colors group-hover:border-ember group-hover:text-ember">
-              p<span className="absolute bottom-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-ember" />
-            </span>
-            <span className="hidden text-sm font-medium tracking-tight sm:block">
-              Prince Gupta<span className="text-mute"> / freelance dev</span>
-            </span>
+          <Link href="/" className="group flex items-center py-2 text-bone" aria-label={`${site.name}, devoprince home`}>
+            <Logo className="h-[22px] w-auto sm:h-[26px]" />
           </Link>
 
           <nav aria-label="Primary" className="relative hidden items-center gap-1 rounded-full border border-line bg-ink/60 px-2 py-1.5 backdrop-blur-xl lg:flex">

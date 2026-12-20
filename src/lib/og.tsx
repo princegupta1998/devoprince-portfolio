@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { LOGO } from "./logo";
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -19,7 +20,12 @@ export function renderOg({ eyebrow, title, chips = [], accent = "#ff6b2c" }: { e
               <div key={t} style={{ display: "flex", border: "1px solid rgba(236,232,225,0.2)", borderRadius: 999, padding: "8px 20px" }}>{t}</div>
             ))}
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#ece8e1" }}>Prince Gupta · devoprince.com</div>
+          <svg viewBox={LOGO.viewBox} width={250} height={45}>
+            <path d={LOGO.dev} fill="#ece8e1" />
+            <path d={LOGO.prince} fill="#ece8e1" />
+            <rect x={LOGO.track.x} y={LOGO.track.y} width={LOGO.track.w} height={LOGO.track.h} rx={LOGO.track.h / 2} fill="#ff6b2c" />
+            <rect x={LOGO.knob.x} y={LOGO.knob.y} width={LOGO.knob.size} height={LOGO.knob.size} rx={LOGO.knob.size / 2} fill="#ece8e1" />
+          </svg>
         </div>
       </div>
     ),
