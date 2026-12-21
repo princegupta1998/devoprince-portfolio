@@ -1,4 +1,5 @@
 import Logo from "./Logo";
+import { locations } from "@/lib/locations";
 import Link from "next/link";
 import BackToTop from "./BackToTop";
 import { site, services, nav } from "@/lib/site";
@@ -70,6 +71,12 @@ export default function Footer() {
               <br />Working with clients worldwide
             </address>
             <p className="mt-4 text-bone/75"><Clock /> IST</p>
+            <p className="eyebrow mb-3 mt-8">Areas I serve</p>
+            <ul className="space-y-1.5 text-[15px]">
+              {locations.map((l) => (
+                <li key={l.slug}><Link href={`/${l.slug}`} className="text-bone/75 transition-colors hover:text-ember">{l.h1.replace("Freelance ", "")}</Link></li>
+              ))}
+            </ul>
           </div>
         </div>
 

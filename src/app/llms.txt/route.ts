@@ -1,4 +1,6 @@
 import { site, services, caseStudies } from "@/lib/site";
+import { locations } from "@/lib/locations";
+import { posts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -16,6 +18,12 @@ export function GET() {
     "",
     "## Case studies",
     ...caseStudies.map((c) => `- [${c.title}](${site.url}/work/${c.slug}): ${c.summary}`),
+    "",
+    "## Areas served",
+    ...locations.map((l) => `- [${l.h1}](${site.url}/${l.slug}): ${l.metaDescription}`),
+    "",
+    "## Guides",
+    ...posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}): ${p.description}`),
     "",
     "## Pages",
     `- [Portfolio](${site.url}/work)`,

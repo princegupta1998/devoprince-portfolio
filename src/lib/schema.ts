@@ -143,3 +143,81 @@ export function simplePageSchema(type: "AboutPage" | "ContactPage" | "Collection
   };
 }
 
+
+export function locationSchema(l: import("./locations").LocationPage) {
+  const path = `/${l.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${site.url}${path}#page`,
+        url: `${site.url}${path}`,
+        name: l.seoTitle,
+        description: l.metaDescription,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": businessId },
+        inLanguage: "en-IN",
+      },
+      {
+        "@type": "Service",
+        "@id": `${site.url}${path}#service`,
+        name: l.h1,
+        serviceType: "Web development",
+        description: l.metaDescription,
+        url: `${site.url}${path}`,
+        provider: { "@id": businessId },
+        areaServed: l.areaServed.map((a) => ({ "@type": a.type, name: a.name })),
+      },
+      businessNode(),
+      breadcrumbNode([{ name: "Home", path: "/" }, { name: l.h1, path }]),
+      faqNode(l.faqs, path),
+    ],
+  };
+}
+
+export function blogIndexSchema(list: import("./blog").Post[]) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "@id": `${site.url}/blog#blog`,
+        url: `${site.url}/blog`,
+        name: "devoprince blog: websites, Shopify, WordPress and SEO",
+        publisher: { "@id": personId },
+        blogPost: list.map((p) => ({ "@type": "BlogPosting", headline: p.title, url: `${site.url}/blog/${p.slug}`, datePublished: p.published })),
+      },
+      personNode(),
+      breadcrumbNode([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }]),
+    ],
+  };
+}
+
+export function postSchema(p: import("./blog").Post) {
+  const path = `/blog/${p.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${site.url}${path}#post`,
+        headline: p.title,
+        description: p.description,
+        url: `${site.url}${path}`,
+        mainEntityOfPage: `${site.url}${path}`,
+        image: `${site.url}${path}/opengraph-image`,
+        datePublished: p.published,
+        dateModified: p.updated,
+        inLanguage: "en-IN",
+        keywords: p.keywords.join(", "),
+        articleSection: p.category,
+        author: { "@id": personId },
+        publisher: { "@id": personId },
+        isPartOf: { "@id": `${site.url}/blog#blog` },
+      },
+      personNode(),
+      breadcrumbNode([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: p.title, path }]),
+    ],
+  };
+}
