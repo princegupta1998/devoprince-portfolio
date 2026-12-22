@@ -1,0 +1,4 @@
+{
+  "redirects": [
+    { "source": "/service", "destination": "/services", "permanent": true }  ]
+}
