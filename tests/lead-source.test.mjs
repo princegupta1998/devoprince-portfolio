@@ -30,24 +30,27 @@ test("only accepted owner mail carries attribution", async (t) => {
   process.env.CONTACT_TO_EMAIL = "owner@example.org";
   const accepted = [];
   let fail = false;
+  let missingReceipt = false;
   const provider = t.mock.method(globalThis, "fetch", async (url, options) => {
     assert.equal(url, "https://api.resend.com/emails");
     if (fail) return new Response("", { status: 503 });
+    if (missingReceipt) return Response.json({});
     accepted.push(JSON.parse(options.body));
     return Response.json({ id: "mock" });
   });
-  const submit = (fields) => POST(new Request("http://localhost/api/contact", {
+  const submit = (fields, ip = "local") => POST(new Request("http://localhost/api/contact", {
     method: "POST",
+    headers: { "x-forwarded-for": ip },
     body: JSON.stringify({ name: "Test", email: "test@example.org", message: "Test", source: "linkedin", ...fields }),
   }));
 
   for (const bot of [{ botcheck: "1" }, { startedAt: Date.now() }]) {
-    assert.equal((await submit(bot)).status, 200);
+    assert.deepEqual(await (await submit(bot)).json(), { ok: true });
   }
   assert.equal((await submit({ email: "invalid" })).status, 422);
   assert.equal(provider.mock.callCount(), 0);
 
-  assert.equal((await submit({})).status, 200);
+  assert.deepEqual(await (await submit({})).json(), { ok: true, accepted: true });
   assert.match(accepted[0].text, /^source: linkedin$/m);
   assert.match(accepted[0].html, />linkedin</);
   assert.doesNotMatch(JSON.stringify(accepted[1]), /linkedin/);
@@ -57,11 +60,14 @@ test("only accepted owner mail carries attribution", async (t) => {
     assert.doesNotMatch(JSON.stringify(accepted.at(-2)), /private|linkedin|source:|>Source</);
   }
   assert.equal(accepted.length, 6);
+  missingReceipt = true;
+  assert.deepEqual(await (await submit({}, "other")).json(), { ok: true, accepted: false });
+  missingReceipt = false;
   fail = true;
   t.mock.method(console, "error", () => {});
   assert.equal((await submit({})).status, 502);
   assert.equal(accepted.length, 6);
   delete process.env.RESEND_API_KEY;
   assert.equal((await submit({})).status, 501);
-  assert.equal(provider.mock.callCount(), 7);
+  assert.equal(provider.mock.callCount(), 9);
 });

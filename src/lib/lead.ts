@@ -1,3 +1,4 @@
+import { confirmedLead } from "./analytics";
 import { sourceFromSearch } from "./leadSource";
 import { site } from "./brand";
 
@@ -50,6 +51,7 @@ export async function submitLead(l: Lead, botcheck = false): Promise<"sent" | "f
       body: JSON.stringify({ ...l, source, botcheck: botcheck ? "1" : "", startedAt }),
     });
     if (res.status === 501) return "fallback";
+    if (res.ok && (await res.json().catch(() => null))?.accepted === true) confirmedLead();
     return res.ok ? "sent" : "error";
   } catch {
     return "error";

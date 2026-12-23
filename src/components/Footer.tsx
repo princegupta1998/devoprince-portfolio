@@ -1,3 +1,6 @@
+import AnalyticsConsent from "./AnalyticsConsent";
+import { measurementId } from "@/lib/analytics";
+import sitemap from "@/app/sitemap";
 import Logo from "./Logo";
 import { locations } from "@/lib/locations";
 import Link from "next/link";
@@ -10,6 +13,7 @@ import Clock from "./Clock";
 import { WhatsAppIcon } from "./Icon";
 
 export default function Footer() {
+  const id = measurementId(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID);
   return (
     <footer className="relative overflow-hidden rounded-t-[2rem] border-t border-line bg-ink-2 pt-24 md:rounded-t-[3rem] md:pt-32">
       <div aria-hidden className="pointer-events-none absolute -bottom-1/3 left-1/2 h-[80vmax] w-[80vmax] -translate-x-1/2 md:animate-blob rounded-full bg-[radial-gradient(circle,rgba(255,107,44,0.16),transparent_55%)]" />
@@ -85,6 +89,7 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 border-t border-line py-6 font-mono text-[11px] uppercase tracking-wider text-mute sm:flex-row">
           <p>© {new Date().getFullYear()} {site.name} · Freelance Web Developer</p>
           <p>Built with Next.js. And it&apos;s fast.</p>
+          {id && <AnalyticsConsent id={id} paths={sitemap().map(({ url }) => new URL(url).pathname).join(" ")} />}
           <BackToTop />
         </div>
       </div>

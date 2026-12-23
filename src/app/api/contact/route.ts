@@ -106,8 +106,9 @@ export async function POST(req: Request) {
   const from = process.env.RESEND_FROM || "Devoprince Website <onboarding@resend.dev>";
   const ownDomain = !!process.env.RESEND_FROM;
 
+  let accepted = false;
   try {
-    await send(key, {
+    const receipt = await send(key, {
       from,
       to: [to],
       reply_to: lead.email,
@@ -115,6 +116,7 @@ export async function POST(req: Request) {
       html: leadEmail(lead),
       text: Object.entries(lead).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"),
     });
+    accepted = typeof receipt?.id === "string" && receipt.id.length > 0;
   } catch (e) {
     console.error("[contact] lead email failed", e);
     return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
@@ -136,5 +138,5 @@ export async function POST(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, accepted });
 }
