@@ -4,8 +4,7 @@ import { locations } from "@/lib/locations";
 import { posts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  const u = (path: string, priority: number, changeFrequency: "weekly" | "monthly" = "monthly") => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency, priority });
+  const u = (path: string, priority: number, changeFrequency: "weekly" | "monthly" = "monthly") => ({ url: `${site.url}${path}`, changeFrequency, priority });
   return [
     u("/", 1, "weekly"),
     u("/services", 0.9),
