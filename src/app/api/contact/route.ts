@@ -1,3 +1,4 @@
+import { leadSource } from "@/lib/leadSource";
 import { NextResponse } from "next/server";
 
 /**
@@ -16,6 +17,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type Payload = {
+  source?: string;
   name?: string; email?: string; phone?: string; service?: string; budget?: string;
   website?: string; message?: string; botcheck?: string; startedAt?: number;
 };
@@ -51,7 +53,7 @@ function leadEmail(d: Required<Omit<Payload, "botcheck" | "startedAt">>) {
   <table role="presentation" width="100%" style="max-width:600px;margin:auto;background:#fff;border-radius:16px;overflow:hidden">
     <tr><td style="background:#ff6b2c;padding:22px 24px;font:700 20px Arial;color:#0b0a09">New enquiry: ${esc(d.service || "Project")}</td></tr>
     <tr><td style="padding:12px 10px"><table role="presentation" width="100%">
-      ${row("Name", d.name)}${row("Email", d.email)}${row("WhatsApp / phone", d.phone)}${row("Service", d.service)}${row("Budget", d.budget)}${row("Website", d.website)}
+      ${row("Name", d.name)}${row("Email", d.email)}${row("WhatsApp / phone", d.phone)}${row("Service", d.service)}${row("Budget", d.budget)}${row("Website", d.website)}${row("Source", d.source)}
     </table></td></tr>
     <tr><td style="padding:4px 24px 24px;font:15px/1.6 Arial;color:#0b0a09;white-space:pre-wrap">${esc(d.message)}</td></tr>
     <tr><td style="padding:16px 24px;background:#f7f6f2;font:12px Arial;color:#8c877f">Hit “Reply” to answer ${esc(d.name)} directly. Sent from devoprince.com</td></tr>
@@ -94,6 +96,7 @@ export async function POST(req: Request) {
     budget: clean(d.budget, 80),
     website: clean(d.website, 200),
     message: clean(d.message, 5000),
+    source: leadSource(d.source) ?? "",
   };
   if (!lead.name || !EMAIL_RE.test(lead.email) || !lead.message) {
     return NextResponse.json({ ok: false, error: "invalid" }, { status: 422 });
