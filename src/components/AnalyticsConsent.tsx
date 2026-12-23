@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { clearCookies, pageView, startAnalytics } from "@/lib/analytics";
+import { canonicalHost, clearCookies, pageView, startAnalytics } from "@/lib/analytics";
 
 const key = "dp-ga-choice";
 type Choice = "yes" | "no" | null;
 
 export default function AnalyticsConsent({ id, paths }: { id: string; paths: string }) {
   const pathname = usePathname();
+  const [eligible, setEligible] = useState(false);
   const [choice, setChoice] = useState<Choice>(null);
   const [open, setOpen] = useState(false);
   const stop = useRef<(() => void) | undefined>(undefined);
@@ -16,6 +17,8 @@ export default function AnalyticsConsent({ id, paths }: { id: string; paths: str
   const panel = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (!canonicalHost()) return;
+    setEligible(true);
     function restore() {
       let value: Choice = null;
       try {
@@ -63,6 +66,7 @@ export default function AnalyticsConsent({ id, paths }: { id: string; paths: str
     control.current?.focus({ preventScroll: true });
   }
 
+  if (!eligible) return null;
   const button = "min-h-11 flex-1 rounded-full border border-ember px-3 text-sm font-semibold text-bone hover:bg-ember hover:text-ink focus-visible:outline-2";
   return <>
     <button ref={control} type="button" aria-expanded={open} aria-controls="analytics-choice"

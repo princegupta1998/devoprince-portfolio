@@ -3,10 +3,13 @@
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer-core";
 
-const origin = "http://127.0.0.1:3478";
+const local = "http://127.0.0.1:3478";
+const origin = "https://devoprince.com";
+const preview = "https://preview.example.org";
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_BIN || "/usr/bin/chromium",
-  args: process.env.CI_SANDBOX === "1" ? ["--no-sandbox"] : [],
+  args: ["--host-resolver-rules=MAP * ~NOTFOUND", "--no-proxy-server",
+    ...(process.env.CI_SANDBOX === "1" ? ["--no-sandbox"] : [])],
 });
 const page = await browser.newPage();
 const google = [];
@@ -16,10 +19,18 @@ const prefs = '[aria-controls="analytics-choice"]';
 let response = { ok: true };
 let status = 200;
 await page.setRequestInterception(true);
-page.on("request", (req) => {
+page.on("request", async (req) => {
   const dest = new URL(req.url());
   if (dest.pathname === "/api/contact") return req.respond({ status, contentType: "application/json", body: JSON.stringify(response) });
-  if (dest.origin === origin) return req.continue();
+  // Serve canonical and preview origins exclusively from loopback, never the live site.
+  if ([origin, preview].includes(dest.origin) && req.method() === "GET") {
+    const res = await fetch(local + dest.pathname + dest.search, {
+      redirect: "manual", headers: { ...req.headers(), "accept-encoding": "identity" },
+    });
+    const headers = Object.fromEntries(res.headers);
+    delete headers["transfer-encoding"];
+    return req.respond({ status: res.status, headers, body: Buffer.from(await res.arrayBuffer()) });
+  }
   if (/google-analytics|googletagmanager/.test(dest.hostname)) {
     google.push(req.url());
     assert.ok(!req.headers().referer);
@@ -33,6 +44,12 @@ const events = () => page.evaluate(() => Array.from(document.querySelector("ifra
 const waitTag = () => page.waitForFunction(() => document.cookie.includes("_ga=mock"));
 async function check() {
   await page.setViewport({ width: 320, height: 568 });
+  await page.goto(preview + "/contact", { waitUntil: "networkidle2" });
+  await page.evaluate(() => localStorage.setItem("dp-ga-choice", "yes"));
+  await page.reload({ waitUntil: "networkidle2" });
+  assert.equal(await page.$(prefs), null);
+  assert.equal(await page.$("iframe[hidden]"), null);
+  assert.equal(google.length, 0);
   await go();
   assert.equal(google.length, 0);
   assert.ok(!(await page.cookies()).some(c => c.name.startsWith("_ga")));
@@ -62,7 +79,11 @@ async function check() {
   assert.deepEqual(google, ["https://www.googletagmanager.com/gtag/js?id=G-TEST123456"]);
   const commands = await events();
   assert.deepEqual(commands[0][2], { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
-  assert.equal(commands[2][2].send_page_view, false);
+  for (const flag of ["send_page_view", "allow_google_signals", "allow_ad_personalization_signals", "allow_enhanced_conversions"]) {
+    assert.equal(commands[2][2][flag], false);
+  }
+  assert.equal(commands[3][2].page_referrer, "");
+  assert.doesNotMatch(JSON.stringify(commands), /user_id|client_id|secret|private/);
   assert.equal(commands[3][2].campaign_category, "linkedin");
   assert.equal(commands[3][2].page_location, "https://devoprince.com/contact");
   await page.evaluate(() => {

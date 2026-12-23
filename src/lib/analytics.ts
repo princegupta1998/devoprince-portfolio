@@ -1,5 +1,9 @@
 import { sourceFromSearch } from "./leadSource";
 
+export function canonicalHost() {
+  return window.top === window && location.origin === "https://devoprince.com";
+}
+
 export function measurementId(value?: string) {
   return value && /^G-[A-Z0-9]{10}$/.test(value) ? value : undefined;
 }
@@ -38,6 +42,7 @@ export function clearCookies(id: string) {
 // Use a clean document so automatic tag metadata cannot pick up the current
 // query, referrer, form fields or outbound link destinations.
 export function startAnalytics(id: string, paths: string[]) {
+  if (!canonicalHost() || !measurementId(id)) return () => {};
   const frame = document.createElement("iframe");
   frame.hidden = true;
   frame.title = "Optional analytics";
@@ -66,7 +71,7 @@ export function startAnalytics(id: string, paths: string[]) {
   }
 
   frame.onload = () => {
-    if (!frame.isConnected || !frame.contentWindow || tag) return;
+    if (!canonicalHost() || !frame.isConnected || !frame.contentWindow || tag) return;
     tag = frame.contentWindow as TagWindow;
     tag.dataLayer = [];
     const layer = tag.dataLayer;
