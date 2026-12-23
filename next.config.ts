@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: [...securityHeaders, ...(isPreview ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : [])] },
+      ...["/favicon.ico", "/favicon-96.png", "/icon.svg", "/apple-icon.png"].map((source) => ({
+        source,
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, must-revalidate" }],
+      })),
       { source: "/work/:file(.*\\.(?:jpg|jpeg|png|webp|avif))", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
     ];
   },
