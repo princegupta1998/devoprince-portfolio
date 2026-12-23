@@ -1,3 +1,4 @@
+import { sourceFromSearch } from "./leadSource";
 import { site } from "./brand";
 
 /** WhatsApp link — pre-filled message when a number is configured. */
@@ -41,10 +42,12 @@ const startedAt = typeof window !== "undefined" ? Date.now() : 0;
  */
 export async function submitLead(l: Lead, botcheck = false): Promise<"sent" | "fallback" | "error"> {
   try {
+    const source = sourceFromSearch(window.location.search);
     const res = await fetch("/api/contact", {
       method: "POST",
+      referrerPolicy: "no-referrer",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...l, botcheck: botcheck ? "1" : "", startedAt }),
+      body: JSON.stringify({ ...l, source, botcheck: botcheck ? "1" : "", startedAt }),
     });
     if (res.status === 501) return "fallback";
     return res.ok ? "sent" : "error";
