@@ -1,19 +1,53 @@
 import { leadSource } from "./leadSource";
 
-// Treat ref as a campaign convention, never as proof of an individual visitor's origin.
-// Only accept complete known UTM pairs. Do not infer organic traffic from a blank referrer.
-function campaignFields(search: string) {
+// An origin alone cannot distinguish paid search from organic search.
+const referrals = new Map([
+  ["https://www.google.com", "google"], ["https://www.google.co.in", "google"],
+  ["https://www.bing.com", "bing"], ["https://duckduckgo.com", "duckduckgo"],
+  ["https://www.linkedin.com", "linkedin"], ["https://linkedin.com", "linkedin"],
+  ["https://www.instagram.com", "instagram"], ["https://l.instagram.com", "instagram"],
+]);
+
+function campaignFields(paths: string[]) {
+  // Read the original document navigation only after consent. An SPA route may
+  // have replaced location.search by then. Fail closed if the entry is missing.
+  try {
+    const entry = performance.getEntriesByType("navigation")[0];
+    if (!entry) return {};
+    const landing = new URL(entry.name);
+    if (landing.origin !== location.origin || !paths.includes(landing.pathname)) return {};
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    return classify(landing.searchParams, referrer);
+  } catch { return {}; }
+}
+
+function classify(params: URLSearchParams, referrer: URL | null) {
   const media = {
     linkedin: "social", instagram: "social", "email-outreach": "email", "google-business": "referral",
   } as const;
-  const params = new URLSearchParams(search);
-  const refs = params.getAll("ref");
-  const sources = params.getAll("utm_source");
-  const mediums = params.getAll("utm_medium");
-  if (refs.length > 1 || sources.length > 1 || mediums.length > 1) return {};
-  const source = leadSource(refs[0] ?? sources[0]);
+  // Reject duplicate/case-variant keys and ad identifiers, including on the referring URL.
+  const adKey = /^(.*(clid|clkid|click_?id)|gclsrc|[gw]braid|gad_.*|_gl|li_fat_id|ad_?id|utm_id|srsltid|epik)$/i;
+  if (referrer && Array.from(referrer.searchParams.keys()).some(key => adKey.test(key))) return {};
+  for (const key of params.keys()) {
+    if (adKey.test(key)) return {};
+    if (!/^(ref|utm_.*)$/i.test(key)) continue;
+    if (key !== key.toLowerCase() || params.getAll(key).length > 1) return {};
+  }
+  const hostSource = referrer?.protocol === "https:" && !referrer.username && !referrer.password
+    ? referrals.get(referrer.origin) : undefined;
+  if (!params.size && hostSource && referrer && !referrer.search && !referrer.hash && referrer.pathname === "/") {
+    const social = hostSource === "linkedin" || hostSource === "instagram";
+    return { campaign_source: hostSource, campaign_medium: social ? "social" : "referral" };
+  }
+  const utmSource = params.get("utm_source");
+  const utmMedium = params.get("utm_medium");
+  const source = leadSource(params.get("ref") ?? utmSource);
   if (!source) return {};
-  if ((sources.length || mediums.length) && (sources[0] !== source || mediums[0] !== media[source])) return {};
+  const businessLink = hostSource === "google" && source === "google-business";
+  if (hostSource && hostSource !== source && !businessLink) return {};
+  if (utmSource !== null || utmMedium !== null) {
+    if (utmSource !== source || utmMedium !== media[source]) return {};
+  }
   return { campaign_source: source, campaign_medium: media[source], campaign_category: source };
 }
 
@@ -72,7 +106,7 @@ export function startAnalytics(id: string, paths: string[]) {
   let tag: TagWindow | undefined;
   // Capture only allowlisted values at opt-in. Keep them in memory for this document.
   const initialPage = pageFields(location.pathname);
-  const campaign = campaignFields(location.search);
+  const campaign = campaignFields(paths);
   let deliver: ((args: unknown[]) => void) | undefined;
   const queued: unknown[][] = [];
 

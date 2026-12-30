@@ -131,14 +131,25 @@ async function check() {
   await waitTag();
   assert.deepEqual(await views(), [origin + "/about"]);
 
-  for (const [query, source, medium] of [
+  const googleOrigin = "https://www.google.com/";
+  for (const [query, source, medium, referer = "https://example.org/secret"] of [
+    ["", "google", "referral", googleOrigin],
+    ["", "linkedin", "social", "https://www.linkedin.com/"],
+    ["", undefined, undefined, "https://www.google.com.example.org/"],
+    ["", undefined, undefined, "http://www.google.com/"],
+    ["ref=linkedin", undefined, undefined, googleOrigin],
+    ["ref=linkedin&msclkid=secret"], ["ref=instagram&fbclid=secret"], ["ref=linkedin&GCLID=secret"],
+    ["utm_source=linkedin&utm_medium=social&wbraid=secret"],
+    ["ref=linkedin&Ref=instagram"], ["ref=linkedin&utm_medium=cpc"],
+    ["gclid=secret", undefined, undefined, googleOrigin],
+    ["utm_medium=paid", undefined, undefined, googleOrigin],
     ["utm_source=instagram&utm_medium=social&utm_campaign=secret", "instagram", "social"],
     ["ref=email-outreach", "email-outreach", "email"],
     ["ref=google-business", "google-business", "referral"],
     ["ref=linkedin&ref=instagram"], ["ref=linkedin&utm_source=instagram&utm_medium=social"],
     ["utm_source=linkedin&utm_medium=secret"], ["ref=secret%40example.org"], [""],
   ]) {
-    await page.goto(origin + "/contact?" + query, { waitUntil: "networkidle2", referer: "https://example.org/secret" });
+    await page.goto(origin + "/contact?" + query, { waitUntil: "networkidle2", referer });
     await waitTag();
     assert.deepEqual(await views(), [origin + "/contact"]);
     const log = await events();
@@ -202,6 +213,36 @@ async function check() {
   const before = google.length;
   await go();
   assert.equal(google.length, before);
+
+  async function navigate(path) {
+    await click('footer a[href="' + path + '"]');
+    await page.waitForFunction(expected => location.pathname === expected, {}, path);
+    await page.waitForNetworkIdle();
+  }
+  async function choose(button) {
+    await click(prefs);
+    await page.waitForSelector(panel);
+    await page.click(panel + " button:" + button + "-child");
+  }
+  // The only tagged URL is the landing page. No SPA navigation before consent is reported.
+  await navigate("/about");
+  assert.equal(google.length, before);
+  await choose("last");
+  await waitTag();
+  assert.deepEqual(await views(), [origin + "/about"]);
+  assert.equal((await events()).at(-1)[2].campaign_source, "linkedin");
+  assert.doesNotMatch(JSON.stringify(await events()), /secret|private|[?]/);
+  await choose("first");
+  const afterWithdrawal = google.length;
+  await navigate("/contact");
+  await navigate("/about");
+  assert.equal(google.length, afterWithdrawal);
+  assert.deepEqual(await views(), [origin + "/about"]);
+  await choose("last");
+  await waitTag();
+  assert.deepEqual(await views(), [origin + "/about", origin + "/about"]);
+  assert.equal((await events()).at(-1)[2].campaign_source, "linkedin");
+  console.log("Delayed consent and declined A-B-A with reacceptance passed");
 }
 try { await check(); console.log("Browser checks passed"); }
 finally { await browser.close(); }
