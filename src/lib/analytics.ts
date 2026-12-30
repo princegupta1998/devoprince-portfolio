@@ -1,4 +1,59 @@
-import { sourceFromSearch } from "./leadSource";
+import { leadSource } from "./leadSource";
+
+// An origin alone cannot distinguish paid search from organic search.
+const referrals = new Map([
+  ["https://www.google.com", "google"], ["https://www.google.co.in", "google"],
+  ["https://www.bing.com", "bing"], ["https://duckduckgo.com", "duckduckgo"],
+  ["https://www.linkedin.com", "linkedin"], ["https://linkedin.com", "linkedin"],
+  ["https://www.instagram.com", "instagram"], ["https://l.instagram.com", "instagram"],
+]);
+
+function campaignFields(paths: string[]) {
+  // Read the original document navigation only after consent. An SPA route may
+  // have replaced location.search by then. Fail closed if the entry is missing.
+  try {
+    const entry = performance.getEntriesByType("navigation")[0];
+    if (!entry) return {};
+    const landing = new URL(entry.name);
+    if (landing.origin !== location.origin || !paths.includes(landing.pathname)) return {};
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    return classify(landing.searchParams, referrer);
+  } catch { return {}; }
+}
+
+function classify(params: URLSearchParams, referrer: URL | null) {
+  const media = {
+    linkedin: "social", instagram: "social", "email-outreach": "email", "google-business": "referral",
+  } as const;
+  // Reject duplicate/case-variant keys and ad identifiers, including on the referring URL.
+  const adKey = /^(.*(clid|clkid|click_?id)|gclsrc|[gw]braid|gad_.*|_gl|li_fat_id|ad_?id|utm_id|srsltid|epik)$/i;
+  if (referrer && Array.from(referrer.searchParams.keys()).some(key => adKey.test(key))) return {};
+  for (const key of params.keys()) {
+    if (adKey.test(key)) return {};
+    if (!/^(ref|utm_.*)$/i.test(key)) continue;
+    if (key !== key.toLowerCase() || params.getAll(key).length > 1) return {};
+  }
+  const hostSource = referrer?.protocol === "https:" && !referrer.username && !referrer.password
+    ? referrals.get(referrer.origin) : undefined;
+  if (!params.size && hostSource && referrer && !referrer.search && !referrer.hash && referrer.pathname === "/") {
+    const social = hostSource === "linkedin" || hostSource === "instagram";
+    return { campaign_source: hostSource, campaign_medium: social ? "social" : "referral" };
+  }
+  const utmSource = params.get("utm_source");
+  const utmMedium = params.get("utm_medium");
+  const source = leadSource(params.get("ref") ?? utmSource);
+  if (!source) return {};
+  const businessLink = hostSource === "google" && source === "google-business";
+  if (hostSource && hostSource !== source && !businessLink) return {};
+  if (utmSource !== null || utmMedium !== null) {
+    if (utmSource !== source || utmMedium !== media[source]) return {};
+  }
+  return { campaign_source: source, campaign_medium: media[source], campaign_category: source };
+}
+
+function pageFields(path: string) {
+  return { page_location: "https://devoprince.com" + path, page_title: path, page_referrer: "" };
+}
 
 export function canonicalHost() {
   return window.top === window && location.origin === "https://devoprince.com";
@@ -8,14 +63,14 @@ export function measurementId(value?: string) {
   return value && /^G-[A-Z0-9]{10}$/.test(value) ? value : undefined;
 }
 
-type EventName = "page_view" | "generate_lead" | "contact_click";
+type EventName = "page_view" | "devoprince_confirmed_lead" | "contact_click";
 type Channel = "email" | "phone" | "whatsapp";
 type TagWindow = Window & { dataLayer: IArguments[]; [key: `ga-disable-${string}`]: boolean };
 
 let send: ((event: EventName, channel?: Channel) => void) | undefined;
 
 export function confirmedLead() {
-  send?.("generate_lead");
+  send?.("devoprince_confirmed_lead");
 }
 
 function contact(event: MouseEvent) {
@@ -42,29 +97,24 @@ export function clearCookies(id: string) {
 // Use a clean document so automatic tag metadata cannot pick up the current
 // query, referrer, form fields or outbound link destinations.
 export function startAnalytics(id: string, paths: string[]) {
-  if (!canonicalHost() || !measurementId(id)) return () => {};
+  if (!canonicalHost() || !measurementId(id) || !paths.includes(location.pathname)) return () => {};
   const frame = document.createElement("iframe");
   frame.hidden = true;
   frame.title = "Optional analytics";
   frame.referrerPolicy = "no-referrer";
   frame.src = "/analytics-frame.html";
   let tag: TagWindow | undefined;
-  let previous = "";
+  // Capture only allowlisted values at opt-in. Keep them in memory for this document.
+  const initialPage = pageFields(location.pathname);
+  const campaign = campaignFields(paths);
   let deliver: ((args: unknown[]) => void) | undefined;
   const queued: unknown[][] = [];
 
   function track(event: EventName, channel?: Channel) {
     const path = location.pathname;
-    if (!paths.includes(path)) { previous = ""; return; }
-    if (event === "page_view") {
-      if (previous === path) return;
-      previous = path;
-    }
-    const source = sourceFromSearch(location.search);
+    if (!paths.includes(path)) return;
     const args = ["event", event, {
-      send_to: id, page_location: "https://devoprince.com" + path,
-      page_referrer: "", page_title: path,
-      ...(source && { campaign_category: source }), ...(channel && { channel }),
+      send_to: id, ...pageFields(path), ...campaign, ...(channel && { channel }),
     }];
     if (deliver) deliver(args);
     else queued.push(args);
@@ -86,7 +136,7 @@ export function startAnalytics(id: string, paths: string[]) {
     gtag("config", id, {
       send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false, allow_enhanced_conversions: false,
-      cookie_domain: "none", page_referrer: "", page_location: "https://devoprince.com/",
+      cookie_domain: "none", ...initialPage, ...campaign,
     });
     deliver = (args) => gtag(...args);
     queued.splice(0).forEach(deliver);

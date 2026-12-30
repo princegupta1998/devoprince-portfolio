@@ -18,8 +18,7 @@ const panel = "#analytics-choice";
 const prefs = '[aria-controls="analytics-choice"]';
 let response = { ok: true };
 let status = 200;
-await page.setRequestInterception(true);
-page.on("request", async (req) => {
+async function intercept(req) {
   const dest = new URL(req.url());
   if (dest.pathname === "/api/contact") return req.respond({ status, contentType: "application/json", body: JSON.stringify(response) });
   // Serve canonical and preview origins exclusively from loopback, never the live site.
@@ -34,14 +33,31 @@ page.on("request", async (req) => {
   if (/google-analytics|googletagmanager/.test(dest.hostname)) {
     google.push(req.url());
     assert.ok(!req.headers().referer);
-    return req.respond({ contentType: "application/javascript", body: 'document.cookie="_ga=mock; path=/";document.cookie="_ga_TEST123456=mock; path=/";' });
+    // Local collector includes any implicit config view and survives frame replacement.
+    return req.respond({ contentType: "application/javascript", body: `
+      const log = parent.collected ??= [];
+      function collect([kind, name, fields]) {
+        if (kind === "config" && fields.send_page_view !== false) log.push(location.pathname);
+        if (kind === "event" && name === "page_view") log.push(fields.page_location);
+      }
+      dataLayer.forEach(collect);
+      dataLayer.push = function (command) {
+        collect(command);
+        return Array.prototype.push.call(this, command);
+      };
+      document.cookie="_ga=mock; path=/";
+      document.cookie="_ga_TEST123456=mock; path=/";
+    ` });
   }
   return req.abort();
-});
+}
+await page.setRequestInterception(true);
+page.on("request", intercept);
 const go = () => page.goto(url, { waitUntil: "networkidle2" });
 const click = (selector) => page.$eval(selector, el => el.click());
 const events = () => page.evaluate(() => Array.from(document.querySelector("iframe[hidden]").contentWindow.dataLayer, a => [...a]));
 const waitTag = () => page.waitForFunction(() => document.cookie.includes("_ga=mock"));
+const views = (tab = page) => tab.evaluate(() => window.collected ?? []);
 async function check() {
   await page.setViewport({ width: 320, height: 568 });
   await page.goto(preview + "/contact", { waitUntil: "networkidle2" });
@@ -84,6 +100,13 @@ async function check() {
   }
   assert.equal(commands[3][2].page_referrer, "");
   assert.doesNotMatch(JSON.stringify(commands), /user_id|client_id|secret|private/);
+  assert.deepEqual(await views(), [origin + "/contact"]);
+  for (const [, , fields] of commands.slice(2)) {
+    assert.equal(fields.campaign_source, "linkedin");
+    assert.equal(fields.campaign_medium, "social");
+    assert.equal(fields.page_title, "/contact");
+    assert.equal(fields.page_location, origin + "/contact");
+  }
   assert.equal(commands[3][2].campaign_category, "linkedin");
   assert.equal(commands[3][2].page_location, "https://devoprince.com/contact");
   await page.evaluate(() => {
@@ -102,6 +125,42 @@ async function check() {
   await page.waitForFunction(() => location.pathname === "/about");
   await page.waitForFunction(() => document.querySelector("iframe[hidden]")?.contentWindow.dataLayer?.at(-1)[2].page_title === "/about");
   assert.equal((await events()).filter(a => a[1] === "page_view").length, 2);
+  assert.deepEqual(await views(), [origin + "/contact", origin + "/about"]);
+  assert.equal((await events()).at(-1)[2].campaign_source, "linkedin");
+  await page.reload({ waitUntil: "networkidle2" });
+  await waitTag();
+  assert.deepEqual(await views(), [origin + "/about"]);
+
+  const googleOrigin = "https://www.google.com/";
+  for (const [query, source, medium, referer = "https://example.org/secret"] of [
+    ["", "google", "referral", googleOrigin],
+    ["", "linkedin", "social", "https://www.linkedin.com/"],
+    ["", undefined, undefined, "https://www.google.com.example.org/"],
+    ["", undefined, undefined, "http://www.google.com/"],
+    ["ref=linkedin", undefined, undefined, googleOrigin],
+    ["ref=linkedin&msclkid=secret"], ["ref=instagram&fbclid=secret"], ["ref=linkedin&GCLID=secret"],
+    ["utm_source=linkedin&utm_medium=social&wbraid=secret"],
+    ["ref=linkedin&Ref=instagram"], ["ref=linkedin&utm_medium=cpc"],
+    ["gclid=secret", undefined, undefined, googleOrigin],
+    ["utm_medium=paid", undefined, undefined, googleOrigin],
+    ["utm_source=instagram&utm_medium=social&utm_campaign=secret", "instagram", "social"],
+    ["ref=email-outreach", "email-outreach", "email"],
+    ["ref=google-business", "google-business", "referral"],
+    ["ref=linkedin&ref=instagram"], ["ref=linkedin&utm_source=instagram&utm_medium=social"],
+    ["utm_source=linkedin&utm_medium=secret"], ["ref=secret%40example.org"], [""],
+  ]) {
+    await page.goto(origin + "/contact?" + query, { waitUntil: "networkidle2", referer });
+    await waitTag();
+    assert.deepEqual(await views(), [origin + "/contact"]);
+    const log = await events();
+    assert.doesNotMatch(JSON.stringify(log), /secret|example.org|analytics-frame|[?]/);
+    for (const [, , fields] of log.slice(2)) {
+      assert.equal(fields.campaign_source, source);
+      assert.equal(fields.campaign_medium, medium);
+      assert.equal(fields.page_referrer, "");
+    }
+  }
+  console.log("Single views on acceptance, SPA navigation, refresh and sanitized campaign cases passed");
   for (const [code, payload, count] of [[200,{ok:true},0],[200,{ok:true,accepted:false},0],[501,{ok:false},0],[502,{ok:false},0],[422,{ok:false},0],[200,{ok:true,accepted:true},1]]) {
     status = code;
     response = payload;
@@ -115,16 +174,75 @@ async function check() {
     await sent;
     await page.waitForFunction(() => !document.querySelector('form button:disabled'));
     const log = await events();
-    assert.equal(log.filter(a => a[1] === "generate_lead").length, count);
+    assert.equal(log.filter(a => a[1] === "devoprince_confirmed_lead").length, count);
+    assert.equal(log.filter(a => a[1] === "generate_lead").length, 0);
+    assert.deepEqual(await views(), [origin + "/contact"]);
     assert.doesNotMatch(JSON.stringify(log), /secret/);
   }
   await click(prefs);
   await page.click(panel + " button:first-child");
   assert.equal(await page.$('iframe[src="/analytics-frame.html"]'), null);
   assert.ok(!(await page.cookies()).some(c => c.name.startsWith("_ga")));
+  // A new tag instance on the same page must not create another navigation.
+  await click(prefs);
+  await page.click(panel + " button:last-child");
+  await waitTag();
+  assert.equal((await events()).filter(a => a[1] === "page_view").length, 0, "same-page reaccept");
+  await click(prefs);
+  await page.click(panel + " button:first-child");
+  assert.deepEqual(await views(), [origin + "/contact"]);
+  const other = await browser.newPage();
+  await other.setRequestInterception(true);
+  other.on("request", intercept);
+  await other.goto(origin + "/about", { waitUntil: "networkidle2" });
+  assert.deepEqual(await views(other), []);
+  await other.$eval(prefs, el => el.click());
+  await other.waitForSelector(panel);
+  await other.click(panel + " button:last-child");
+  await page.waitForFunction(() => document.querySelector("iframe[hidden]")?.contentWindow.dataLayer, { polling: 100 });
+  await other.waitForFunction(() => window.collected?.length === 1);
+  assert.deepEqual(await views(other), [origin + "/about"]);
+  assert.deepEqual(await views(), [origin + "/contact"]);
+  await other.$eval(prefs, el => el.click());
+  await other.waitForSelector(panel);
+  await other.click(panel + " button:first-child");
+  await page.waitForSelector("iframe[hidden]", { hidden: true });
+  await other.close();
+  assert.ok(!(await page.cookies()).some(c => c.name.startsWith("_ga")));
+  console.log("Lead isolation, same-page reaccept and cross-tab consent passed");
   const before = google.length;
   await go();
   assert.equal(google.length, before);
+
+  async function navigate(path) {
+    await click('footer a[href="' + path + '"]');
+    await page.waitForFunction(expected => location.pathname === expected, {}, path);
+    await page.waitForNetworkIdle();
+  }
+  async function choose(button) {
+    await click(prefs);
+    await page.waitForSelector(panel);
+    await page.click(panel + " button:" + button + "-child");
+  }
+  // The only tagged URL is the landing page. No SPA navigation before consent is reported.
+  await navigate("/about");
+  assert.equal(google.length, before);
+  await choose("last");
+  await waitTag();
+  assert.deepEqual(await views(), [origin + "/about"]);
+  assert.equal((await events()).at(-1)[2].campaign_source, "linkedin");
+  assert.doesNotMatch(JSON.stringify(await events()), /secret|private|[?]/);
+  await choose("first");
+  const afterWithdrawal = google.length;
+  await navigate("/contact");
+  await navigate("/about");
+  assert.equal(google.length, afterWithdrawal);
+  assert.deepEqual(await views(), [origin + "/about"]);
+  await choose("last");
+  await waitTag();
+  assert.deepEqual(await views(), [origin + "/about", origin + "/about"]);
+  assert.equal((await events()).at(-1)[2].campaign_source, "linkedin");
+  console.log("Delayed consent and declined A-B-A with reacceptance passed");
 }
 try { await check(); console.log("Browser checks passed"); }
 finally { await browser.close(); }
