@@ -1,4 +1,25 @@
-import { sourceFromSearch } from "./leadSource";
+import { leadSource } from "./leadSource";
+
+// Treat ref as a campaign convention, never as proof of an individual visitor's origin.
+// Only accept complete known UTM pairs. Do not infer organic traffic from a blank referrer.
+function campaignFields(search: string) {
+  const media = {
+    linkedin: "social", instagram: "social", "email-outreach": "email", "google-business": "referral",
+  } as const;
+  const params = new URLSearchParams(search);
+  const refs = params.getAll("ref");
+  const sources = params.getAll("utm_source");
+  const mediums = params.getAll("utm_medium");
+  if (refs.length > 1 || sources.length > 1 || mediums.length > 1) return {};
+  const source = leadSource(refs[0] ?? sources[0]);
+  if (!source) return {};
+  if ((sources.length || mediums.length) && (sources[0] !== source || mediums[0] !== media[source])) return {};
+  return { campaign_source: source, campaign_medium: media[source], campaign_category: source };
+}
+
+function pageFields(path: string) {
+  return { page_location: "https://devoprince.com" + path, page_title: path, page_referrer: "" };
+}
 
 export function canonicalHost() {
   return window.top === window && location.origin === "https://devoprince.com";
@@ -8,14 +29,14 @@ export function measurementId(value?: string) {
   return value && /^G-[A-Z0-9]{10}$/.test(value) ? value : undefined;
 }
 
-type EventName = "page_view" | "generate_lead" | "contact_click";
+type EventName = "page_view" | "devoprince_confirmed_lead" | "contact_click";
 type Channel = "email" | "phone" | "whatsapp";
 type TagWindow = Window & { dataLayer: IArguments[]; [key: `ga-disable-${string}`]: boolean };
 
 let send: ((event: EventName, channel?: Channel) => void) | undefined;
 
 export function confirmedLead() {
-  send?.("generate_lead");
+  send?.("devoprince_confirmed_lead");
 }
 
 function contact(event: MouseEvent) {
@@ -42,29 +63,24 @@ export function clearCookies(id: string) {
 // Use a clean document so automatic tag metadata cannot pick up the current
 // query, referrer, form fields or outbound link destinations.
 export function startAnalytics(id: string, paths: string[]) {
-  if (!canonicalHost() || !measurementId(id)) return () => {};
+  if (!canonicalHost() || !measurementId(id) || !paths.includes(location.pathname)) return () => {};
   const frame = document.createElement("iframe");
   frame.hidden = true;
   frame.title = "Optional analytics";
   frame.referrerPolicy = "no-referrer";
   frame.src = "/analytics-frame.html";
   let tag: TagWindow | undefined;
-  let previous = "";
+  // Capture only allowlisted values at opt-in. Keep them in memory for this document.
+  const initialPage = pageFields(location.pathname);
+  const campaign = campaignFields(location.search);
   let deliver: ((args: unknown[]) => void) | undefined;
   const queued: unknown[][] = [];
 
   function track(event: EventName, channel?: Channel) {
     const path = location.pathname;
-    if (!paths.includes(path)) { previous = ""; return; }
-    if (event === "page_view") {
-      if (previous === path) return;
-      previous = path;
-    }
-    const source = sourceFromSearch(location.search);
+    if (!paths.includes(path)) return;
     const args = ["event", event, {
-      send_to: id, page_location: "https://devoprince.com" + path,
-      page_referrer: "", page_title: path,
-      ...(source && { campaign_category: source }), ...(channel && { channel }),
+      send_to: id, ...pageFields(path), ...campaign, ...(channel && { channel }),
     }];
     if (deliver) deliver(args);
     else queued.push(args);
@@ -86,7 +102,7 @@ export function startAnalytics(id: string, paths: string[]) {
     gtag("config", id, {
       send_page_view: false, allow_google_signals: false,
       allow_ad_personalization_signals: false, allow_enhanced_conversions: false,
-      cookie_domain: "none", page_referrer: "", page_location: "https://devoprince.com/",
+      cookie_domain: "none", ...initialPage, ...campaign,
     });
     deliver = (args) => gtag(...args);
     queued.splice(0).forEach(deliver);

@@ -9,6 +9,8 @@ type Choice = "yes" | "no" | null;
 
 export default function AnalyticsConsent({ id, paths }: { id: string; paths: string }) {
   const pathname = usePathname();
+  const allowed = paths.split(" ").includes(pathname);
+  const viewed = useRef<string | null>(null);
   const [eligible, setEligible] = useState(false);
   const [choice, setChoice] = useState<Choice>(null);
   const [open, setOpen] = useState(false);
@@ -45,15 +47,20 @@ export default function AnalyticsConsent({ id, paths }: { id: string; paths: str
   }, [id]);
 
   useEffect(() => {
-    if (choice !== "yes") return;
+    if (choice !== "yes" || !allowed) return;
     const dispose = startAnalytics(id, paths.split(" "));
     stop.current = dispose;
     return () => { dispose(); stop.current = undefined; };
-  }, [choice, id, paths]);
+  }, [choice, id, paths, allowed]);
 
   useEffect(() => {
-    if (choice === "yes") pageView();
-  }, [choice, pathname, paths]);
+    // Navigation belongs to the page, not the disposable consent frame.
+    if (viewed.current !== pathname) viewed.current = null;
+    if (choice === "yes" && allowed && viewed.current === null) {
+      pageView();
+      viewed.current = pathname;
+    }
+  }, [choice, pathname, allowed]);
 
   function choose(value: "yes" | "no") {
     if (value === "no") {
