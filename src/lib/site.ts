@@ -37,18 +37,18 @@ export const services: Service[] = [
     icon: "web",
     title: "Website Development",
     short: "Business websites, landing pages and portfolios, designed and built to win you customers.",
-    seoTitle: "Freelance Website Developer in India | Prince Gupta",
+    seoTitle: "WordPress & Custom Business Website Development in India",
     metaDescription:
       "Get a fast, SEO-ready business website from a freelance web developer in India. Custom Next.js or WordPress builds, responsive design and a free quote.",
     h1: "Website Development Services: Custom & WordPress Websites",
     keywords: ["website development services", "freelance website developer India", "business website design", "WordPress website developer", "custom website development", "landing page developer"],
     about: [
       "A business website is often the first impression a customer gets, so it has to load fast, look trustworthy on a phone and make the next step obvious. As a freelance website developer in India, I design and build business websites, landing pages and portfolios that do exactly that, on WordPress with Elementor Pro when you want to edit everything yourself, or as a custom Next.js site when speed and flexibility matter most.",
-      "Every website includes responsive design, on-page SEO, schema markup, Google Analytics and Search Console setup, and speed optimization before launch. You get a site that ranks, converts visitors into enquiries and stays easy to manage, without paying agency overheads.",
+      "Every website includes responsive design, on-page SEO, schema markup, Google Analytics and Search Console setup, and speed optimization before launch. I set up contact forms and WhatsApp links so visitors can ask about your services from their phones.",
     ],
-    headline: "A website that works as hard as you do",
+    headline: "A business website your customers can use",
     intro:
-      "From a one-page landing page to a full business website, I handle everything: UI design or Figma-to-code, development, SEO setup and launch. You get a fast, mobile-first site that's easy to update and built to turn visitors into enquiries.",
+      "I build landing pages and business websites in WordPress or Next.js. For a quote, tell me which pages you need, whether the copy is ready and what visitors should be able to do.",
     outcomes: [
       { title: "Built to convert", body: "Clear messaging, strong calls to action, WhatsApp and enquiry forms placed where visitors actually decide." },
       { title: "Easy to manage", body: "Edit text, images and pages yourself. No developer needed for everyday updates." },
@@ -70,6 +70,10 @@ export const services: Service[] = [
     billing: "Project",
     faqs: [
       {
+        q: "What affects the cost of a business website?",
+        a: "A five-page site using one layout takes less work than five individually designed pages. A booking system, multilingual content or a migration also changes the scope. A rough page list is enough to start the conversation.",
+      },
+      {
         q: "Should I choose WordPress or a custom-coded website?",
         a: "WordPress is ideal if you want to edit pages yourself and use plugins. A custom Next.js site is best when you need maximum speed, unique interactions or app-like features. I'll recommend the right one after understanding your goals.",
       },
@@ -88,7 +92,7 @@ export const services: Service[] = [
     icon: "cart",
     title: "E-commerce Website",
     short: "WooCommerce and custom online stores with payments, shipping and product pages that sell.",
-    seoTitle: "E-commerce Website Development | WooCommerce Expert",
+    seoTitle: "WooCommerce & Custom E-commerce Development in India",
     metaDescription:
       "Launch a fast, secure WooCommerce store with Razorpay, Stripe or COD payments, shipping and GST, and product pages built to convert. Get a free quote.",
     h1: "E-commerce Website Development: WooCommerce & Custom Online Stores",
@@ -99,7 +103,7 @@ export const services: Service[] = [
     ],
     headline: "An online store that's easy to buy from",
     intro:
-      "I build e-commerce websites on WooCommerce (or a custom stack) with everything a store needs on day one: product catalogue, secure payments, shipping rules, order emails and fast product pages that keep shoppers moving to checkout.",
+      "I build WooCommerce and custom stores with product pages, payments and shipping. For a quote, share your approximate product count, delivery regions and preferred payment methods.",
     outcomes: [
       { title: "Smooth checkout", body: "Fewer steps, trusted payment options and mobile-first layouts that reduce cart abandonment." },
       { title: "You own everything", body: "No monthly platform fees with WooCommerce. Your store, your data, your hosting." },
@@ -121,6 +125,10 @@ export const services: Service[] = [
     billing: "Project",
     faqs: [
       {
+        q: "What should I include in a WooCommerce quote request?",
+        a: "A store with twenty simple products is different from one with twenty products in several sizes and colours. Mention variants, shipping rules, cash on delivery and any existing orders you need to migrate. Please leave customer records out of the enquiry.",
+      },
+      {
         q: "WooCommerce or Shopify: which is better for me?",
         a: "Shopify is quicker to launch and fully managed, with a monthly fee. WooCommerce gives you full ownership and flexibility with no platform fee, but needs hosting and maintenance. I build on both and will suggest the best fit for your budget and plans.",
       },
@@ -130,7 +138,7 @@ export const services: Service[] = [
       },
       {
         q: "Can you migrate my existing store?",
-        a: "Yes. Products, categories, customers and orders can be migrated with SEO-safe redirects so you don't lose existing rankings.",
+        a: "Yes. I can move products, categories, customers and orders. When product URLs change, I map the old addresses to the new pages with redirects.",
       },
     ],
   },
@@ -148,9 +156,9 @@ export const services: Service[] = [
       "Shopify is the fastest way to start selling online, but most stores look like the theme they started from. As a freelance Shopify developer I customise Online Store 2.0 themes, build custom Liquid sections and metafields, and set up payments, shipping, taxes and apps, so your store looks like your brand and feels premium.",
       "I've built and redesigned Shopify stores for fashion, handloom, jewellery and wellness brands. Every store is tuned for speed, with heavy apps replaced by lightweight code where possible, because a faster store converts more visitors into customers.",
     ],
-    headline: "A Shopify store that looks like your brand, not a template",
+    headline: "Shopify setup and theme upgrades",
     intro:
-      "Whether you're launching your first Shopify store or upgrading an existing one, I customise themes, build custom Liquid sections, set up apps, payments and shipping, and tune performance, so your store feels premium and loads fast.",
+      "Launching a store? I set up your Shopify theme, payments and shipping. For an existing store, send a public page link and describe the change you need, from a new Liquid section to a faster product page.",
     outcomes: [
       { title: "Launch faster", body: "A complete, ready-to-sell store with products, collections, policies and payments all configured." },
       { title: "Stand out", body: "Custom sections and layouts built in Liquid, not stacked apps that slow your store down." },
@@ -171,6 +179,10 @@ export const services: Service[] = [
     workCategories: ["Shopify"],
     billing: "Project",
     faqs: [
+      {
+        q: "Do I need a new Shopify theme for a different product page?",
+        a: "Often you can keep your current theme. For example, a size guide or a product comparison block can be a custom section. Share the public product page and an example of the layout you want so I can assess the work.",
+      },
       {
         q: "Can you customise my existing Shopify theme?",
         a: "Yes. I can modify any Online Store 2.0 theme or build custom sections in Liquid so you get exactly the layout you want.",
@@ -250,11 +262,11 @@ export const services: Service[] = [
       "Website speed directly affects how many visitors stay, buy and enquire, and Core Web Vitals are part of how Google ranks pages. I've optimized load times across a portfolio of 100+ production websites, so I know where the real bottlenecks hide: oversized images, render-blocking scripts, page-builder bloat, too many plugins or apps, and weak caching.",
       "Speed optimization starts with a full audit of LCP, INP and CLS, followed by fixes at every layer: images, code, caching with LiteSpeed, WP Rocket or Nginx, and a Cloudflare CDN. You get a before-and-after PageSpeed report showing exactly what changed.",
     ],
-    headline: "Every second of loading costs you customers",
+    headline: "Find out what slows down your website",
     intro:
-      "Slow sites lose visitors before they ever see your offer, and Google notices too. I diagnose exactly what's slowing your site (heavy images, render-blocking scripts, bloated plugins or apps, weak caching) and fix it, with a before-and-after report.",
+      "Send the public URL of a slow page and tell me what feels sluggish on mobile. I check images, scripts and caching, then show what changed in a before-and-after report.",
     outcomes: [
-      { title: "Faster load times", body: "Pages that appear instantly on mobile data, not just on office Wi-Fi." },
+      { title: "Faster load times", body: "Smaller images and fewer blocking scripts help key content appear sooner on mobile." },
       { title: "Better rankings", body: "Core Web Vitals are a Google ranking signal, so green scores help you compete." },
       { title: "More conversions", body: "Faster pages keep shoppers and leads moving instead of bouncing back to search." },
     ],
@@ -273,6 +285,10 @@ export const services: Service[] = [
     workCategories: ["WordPress", "WooCommerce", "Shopify"],
     billing: "Project",
     faqs: [
+      {
+        q: "What should I send for a speed assessment?",
+        a: "Start with a public page link. If the issue only happens on a phone or after a particular action, describe the device and the steps. A PageSpeed report is optional. Please keep passwords and admin links out of the form.",
+      },
       {
         q: "Can you guarantee a 100 PageSpeed score?",
         a: "No honest developer can guarantee a perfect score, because it depends on your hosting, theme and third-party scripts. I target green Core Web Vitals and a 90+ mobile score, and you'll see real before-and-after numbers.",
