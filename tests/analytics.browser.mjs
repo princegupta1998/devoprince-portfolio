@@ -85,6 +85,25 @@ async function check() {
     })));
   }
   await page.click(panel + " button:first-child");
+  await page.setViewport({ width: 375, height: 812 });
+  for (const [path, slug] of [
+    ["/services/shopify-store-development", "shopify-store-development"],
+    ["/shopify-developer-noida", "shopify-store-development"],
+    ["/wordpress-developer-noida", "website-development"],
+  ]) {
+    await page.goto(origin + path, { waitUntil: "networkidle2" });
+    const quote = 'main a[href="/contact?service=' + slug + '"]';
+    await page.waitForSelector(quote);
+    assert.ok(await page.$eval(quote, a => {
+      const r = a.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight && a.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    }), path);
+    await page.click(quote);
+    await page.waitForSelector('[role="radiogroup"][aria-label="Service"] [aria-checked="true"]');
+    assert.equal(new URL(page.url()).searchParams.get("service"), slug);
+  }
+  console.log("Mobile quote visibility and service preselection passed");
+  await page.setViewport({ width: 1440, height: 568 });
   await go();
   assert.equal(await page.$(panel), null);
   assert.equal(google.length, 0);
@@ -171,7 +190,12 @@ async function check() {
     await page.type("#message", "secret");
     const sent = page.waitForResponse(r => r.url().endsWith("/api/contact"));
     await click('form button[type="submit"]');
-    await sent;
+    const request = (await sent).request();
+    const body = JSON.parse(request.postData());
+    assert.equal(typeof body.tooFast, "boolean");
+    assert.ok(!("startedAt" in body));
+    await page.waitForSelector(count ? "main [role=status]" : "main [role=alert]");
+    if (!count) assert.equal(await page.$eval("#message", field => field.value), "secret");
     await page.waitForFunction(() => !document.querySelector('form button:disabled'));
     const log = await events();
     assert.equal(log.filter(a => a[1] === "devoprince_confirmed_lead").length, count);

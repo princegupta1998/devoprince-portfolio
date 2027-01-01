@@ -45,7 +45,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         lead={s.intro}
         crumbs={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: s.title }]}
         aside={
-          <div className="rounded-[1.75rem] border border-line bg-ink-2/80 p-7 backdrop-blur md:p-8">
+          <div className="flex flex-col rounded-[1.75rem] border border-line bg-ink-2/80 p-7 backdrop-blur md:p-8">
             <div className="flex items-center gap-4">
               <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ember text-ink"><ServiceIcon name={s.icon} className="h-7 w-7" /></span>
               <div>
@@ -58,7 +58,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <div className="flex justify-between gap-4"><dt className="text-mute">Reply time</dt><dd>Within 24 hours</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-mute">Discovery call</dt><dd>Free</dd></div>
             </dl>
-            <div className="mt-7 grid gap-2">
+            <div className="order-first mb-7 grid gap-2 lg:order-last lg:mb-0 lg:mt-7">
               <Btn href={`/contact?service=${s.slug}`} cursor="Quote" className="w-full">Get a quote for this <span className="transition-transform duration-500 group-hover:rotate-45">↗</span></Btn>
               <Btn href={waLink(`Hi Prince, I'm interested in your ${s.title} service. Can we talk?`)} variant="whatsapp" className="w-full"><WhatsAppIcon className="h-4 w-4" /> Ask on WhatsApp</Btn>
             </div>

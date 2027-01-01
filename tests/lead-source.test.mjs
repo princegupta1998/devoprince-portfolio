@@ -44,13 +44,15 @@ test("only accepted owner mail carries attribution", async (t) => {
     body: JSON.stringify({ name: "Test", email: "test@example.org", message: "Test", source: "linkedin", ...fields }),
   }));
 
-  for (const bot of [{ botcheck: "1" }, { startedAt: Date.now() }]) {
+  for (const bot of [{ botcheck: "1" }, { startedAt: Date.now() }, { tooFast: true }]) {
     assert.deepEqual(await (await submit(bot)).json(), { ok: true });
   }
   assert.equal((await submit({ email: "invalid" })).status, 422);
   assert.equal(provider.mock.callCount(), 0);
 
   assert.deepEqual(await (await submit({})).json(), { ok: true, accepted: true });
+  assert.deepEqual(accepted[0].to, ["owner@example.org"]);
+  assert.deepEqual(accepted[1].to, ["test@example.org"]);
   assert.match(accepted[0].text, /^source: linkedin$/m);
   assert.match(accepted[0].html, />linkedin</);
   assert.doesNotMatch(JSON.stringify(accepted[1]), /linkedin/);
@@ -61,7 +63,10 @@ test("only accepted owner mail carries attribution", async (t) => {
   }
   assert.equal(accepted.length, 6);
   missingReceipt = true;
-  assert.deepEqual(await (await submit({}, "other")).json(), { ok: true, accepted: false });
+  const missing = await submit({}, "other");
+  assert.equal(missing.status, 502);
+  assert.deepEqual(await missing.json(), { ok: false, error: "send_failed" });
+  assert.equal(provider.mock.callCount(), 7, "missing receipt must not trigger an auto-reply");
   missingReceipt = false;
   fail = true;
   t.mock.method(console, "error", () => {});
@@ -69,5 +74,5 @@ test("only accepted owner mail carries attribution", async (t) => {
   assert.equal(accepted.length, 6);
   delete process.env.RESEND_API_KEY;
   assert.equal((await submit({})).status, 501);
-  assert.equal(provider.mock.callCount(), 9);
+  assert.equal(provider.mock.callCount(), 8);
 });

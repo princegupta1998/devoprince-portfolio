@@ -19,7 +19,7 @@ export const dynamic = "force-dynamic";
 type Payload = {
   source?: string;
   name?: string; email?: string; phone?: string; service?: string; budget?: string;
-  website?: string; message?: string; botcheck?: string; startedAt?: number;
+  website?: string; message?: string; botcheck?: string; startedAt?: number; tooFast?: boolean;
 };
 
 const clean = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -42,11 +42,11 @@ async function send(key: string, body: Record<string, unknown>) {
     headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+  if (!res.ok) throw new Error(`Resend ${res.status}`);
   return res.json();
 }
 
-function leadEmail(d: Required<Omit<Payload, "botcheck" | "startedAt">>) {
+function leadEmail(d: Required<Omit<Payload, "botcheck" | "startedAt" | "tooFast">>) {
   const row = (k: string, v: string) =>
     v ? `<tr><td style="padding:10px 14px;color:#8c877f;font:13px/1.4 Arial;width:150px;vertical-align:top">${k}</td><td style="padding:10px 14px;color:#0b0a09;font:15px/1.5 Arial">${esc(v)}</td></tr>` : "";
   return `<!doctype html><html><body style="margin:0;background:#f3f1ec;padding:24px">
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
   try { d = await req.json(); } catch { return NextResponse.json({ ok: false, error: "bad_request" }, { status: 400 }); }
 
   // Spam guards: honeypot + "submitted too fast" check. Bots get a fake success.
-  if (d.botcheck || (typeof d.startedAt === "number" && Date.now() - d.startedAt < 2500)) {
+  if (d.botcheck || d.tooFast === true || (typeof d.startedAt === "number" && Date.now() - d.startedAt < 2500)) {
     return NextResponse.json({ ok: true });
   }
 
@@ -106,7 +106,6 @@ export async function POST(req: Request) {
   const from = process.env.RESEND_FROM || "Devoprince Website <onboarding@resend.dev>";
   const ownDomain = !!process.env.RESEND_FROM;
 
-  let accepted = false;
   try {
     const receipt = await send(key, {
       from,
@@ -116,7 +115,9 @@ export async function POST(req: Request) {
       html: leadEmail(lead),
       text: Object.entries(lead).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n"),
     });
-    accepted = typeof receipt?.id === "string" && receipt.id.length > 0;
+    if (typeof receipt?.id !== "string" || !receipt.id.trim()) {
+      return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
+    }
   } catch (e) {
     console.error("[contact] lead email failed", e);
     return NextResponse.json({ ok: false, error: "send_failed" }, { status: 502 });
@@ -138,5 +139,5 @@ export async function POST(req: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, accepted });
+  return NextResponse.json({ ok: true, accepted: true });
 }

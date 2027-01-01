@@ -141,7 +141,7 @@ export default function LeadForm({ services }: { services: { slug: string; title
             role="alert"
           >
             <p className="font-medium">{status === "error" ? "Couldn't send right now." : "Almost done. Pick how to send it:"}</p>
-            <p className="mt-1 text-sm text-mute">Your message is ready; choose WhatsApp or your email app.</p>
+            <p className="mt-1 text-sm text-mute">Try again, email your message, or paste it into WhatsApp.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={waLink(leadToText(lead))} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-[#062b14]">
                 <WhatsAppIcon className="h-4 w-4" /> WhatsApp
