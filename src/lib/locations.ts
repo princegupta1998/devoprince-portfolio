@@ -26,6 +26,7 @@ export type LocationPage = {
   reasons: { title: string; body: string }[];
   /** service slugs to feature, in order */
   services: string[];
+  quoteService?: string;
   workCategories: WorkCategory[];
   faqs: { q: string; a: string }[];
 };
@@ -200,6 +201,7 @@ export const locations: LocationPage[] = [
   },
   {
     slug: "shopify-developer-noida",
+    quoteService: "shopify-store-development",
     seoTitle: "Shopify Developer in Noida & Delhi NCR | Prince Gupta",
     metaDescription:
       "Freelance Shopify developer in Noida. Store setup, custom themes, Razorpay and shipping setup, speed and SEO for Indian D2C brands. Free quote in 24 hours.",
@@ -256,6 +258,7 @@ export const locations: LocationPage[] = [
   },
   {
     slug: "wordpress-developer-noida",
+    quoteService: "website-development",
     seoTitle: "WordPress Developer in Noida | Freelance | Prince Gupta",
     metaDescription:
       "Freelance WordPress developer in Noida. Custom WordPress and WooCommerce sites, Elementor builds, speed fixes and maintenance. 100+ sites shipped. Free quote.",

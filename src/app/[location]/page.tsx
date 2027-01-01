@@ -36,6 +36,7 @@ export default async function LocationPage({ params }: { params: Promise<{ locat
   const svc = l.services.map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean);
   const work = getWorkItems().filter((w) => l.workCategories.includes(w.category)).slice(0, 6);
   const others = locations.filter((x) => x.slug !== l.slug);
+  const quoteService = l.quoteService;
   const prices = budgets.slice(0, 3);
   const priceNotes = ["Business websites, landing pages, small WordPress sites", "Online stores, larger sites, Shopify and WooCommerce builds", "Custom web apps, dashboards and complex stores"];
 
@@ -49,7 +50,7 @@ export default async function LocationPage({ params }: { params: Promise<{ locat
         lead={l.lead}
         crumbs={[{ name: "Home", href: "/" }, { name: l.h1 }]}
         aside={
-          <div className="rounded-[1.75rem] border border-line bg-ink-2/80 p-7 backdrop-blur md:p-8">
+          <div className="flex flex-col rounded-[1.75rem] border border-line bg-ink-2/80 p-7 backdrop-blur md:p-8">
             <p className="font-mono text-[11px] uppercase tracking-wider text-mute">Areas I work with</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {l.areas.map((a) => (
@@ -61,8 +62,8 @@ export default async function LocationPage({ params }: { params: Promise<{ locat
               <div className="flex justify-between gap-4"><dt className="text-mute">Experience</dt><dd>5+ years · 100+ sites</dd></div>
               <div className="flex justify-between gap-4"><dt className="text-mute">Reply time</dt><dd>Within 24 hours</dd></div>
             </dl>
-            <div className="mt-7 grid gap-2">
-              <Btn href="/contact" cursor="Quote" className="w-full">Get a free quote <span className="transition-transform duration-500 group-hover:rotate-45">↗</span></Btn>
+            <div className="order-first mb-7 grid gap-2 lg:order-last lg:mb-0 lg:mt-7">
+              <Btn href={quoteService ? `/contact?service=${quoteService}` : "/contact"} cursor="Quote" className="w-full">Get a free quote <span className="transition-transform duration-500 group-hover:rotate-45">↗</span></Btn>
               <Btn href={waLink(`Hi Prince, I found you searching for a ${l.h1.toLowerCase()}. Can we talk about my project?`)} variant="whatsapp" className="w-full"><WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp</Btn>
             </div>
           </div>
@@ -150,7 +151,7 @@ export default async function LocationPage({ params }: { params: Promise<{ locat
         </div>
       </section>
 
-      <CtaBand title={`Need a website in ${l.place}? Let's talk this week.`} />
+      <CtaBand service={quoteService} title={`Need a website in ${l.place}? Let's talk this week.`} />
 
       {work.length > 0 && (
         <section aria-labelledby="loc-work" className="py-20 md:py-28">

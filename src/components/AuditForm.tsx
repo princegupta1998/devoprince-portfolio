@@ -54,6 +54,7 @@ export default function AuditForm() {
                   </button>
                   {(status === "fallback" || status === "error") && (
                     <div className="flex flex-wrap gap-2 pt-2" role="alert">
+                      <p className="w-full text-sm text-bone">We couldn’t confirm your request. Please try again or send it directly.</p>
                       <a href={waLink(leadToText(lead))} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-medium text-[#062b14]"><WhatsAppIcon className="h-4 w-4" /> Send via WhatsApp</a>
                       <a href={mailtoLink(lead)} className="rounded-full border border-line px-5 py-2.5 text-sm">Send via email</a>
                     </div>
