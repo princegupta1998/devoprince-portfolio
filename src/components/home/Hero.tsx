@@ -119,7 +119,11 @@ export default function Hero() {
 
         <div className="mt-10 grid gap-8 border-t border-line pt-8 lg:grid-cols-[1.2fr_1fr_auto] lg:items-end">
           <p className="fade-up max-w-xl text-lg leading-relaxed text-bone/75" style={{ animationDelay: "0.35s" }}>
-            Hi, I&apos;m Prince, a freelance developer with {site.years}+ years and 100+ websites shipped. WordPress, Shopify, WooCommerce or custom Next.js: built fast, SEO-ready and easy for you to manage.
+            I&apos;ve shipped 100+ sites in {site.years}+ years. Explore{" "}
+            <Link className="underline underline-offset-4 hover:text-ember" href="/services/website-development">WordPress and Next.js websites</Link>,{" "}
+            <Link className="underline underline-offset-4 hover:text-ember" href="/services/shopify-store-development">Shopify stores</Link> or{" "}
+            <Link className="underline underline-offset-4 hover:text-ember" href="/services/ecommerce-website-development">WooCommerce stores</Link>.
+            What would you like to build or fix?
           </p>
           <div className="fade-up flex flex-wrap gap-3" style={{ animationDelay: "0.45s" }}>
             <Btn href="/contact" cursor="Quote">Get a free quote <span className="transition-transform duration-500 group-hover:rotate-45">↗</span></Btn>
